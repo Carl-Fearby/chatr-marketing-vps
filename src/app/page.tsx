@@ -114,7 +114,7 @@ export default function HomePage() {
             <div className={s.sectionTag}>Quick Start</div>
             <h2 className={s.sectionH2}>Running in under 60 seconds</h2>
             <p className={`${s.sectionP} ${s.sectionPCenter}`}>
-              Three commands. That&rsquo;s it. Docker handles the databases, the dev script handles the rest.
+              Three commands. That&rsquo;s it. Native PostgreSQL and Redis handle the data services, and the dev script handles the rest.
             </p>
           </div>
 
@@ -156,7 +156,7 @@ export default function HomePage() {
 
           <div className={s.highlight}>
             <p>
-              <strong>What dev.sh does:</strong> Starts Docker (PostgreSQL + Redis), runs database migrations,
+                <strong>What dev.sh does:</strong> Checks PostgreSQL and Redis, runs database migrations,
               launches 5 development servers (frontend, backend, widget, CSS watcher, cache invalidator), and
               opens the app — all with hot reload. One command replaces 15 minutes of manual setup.
             </p>
@@ -393,7 +393,7 @@ export default function HomePage() {
               { label: 'Database', name: 'PostgreSQL 16', desc: 'Prisma ORM, 9 models, automatic migrations' },
               { label: 'Caching', name: 'Redis 7', desc: 'Presence, rate limiting, pub/sub, token blacklisting' },
               { label: 'AI', name: 'OpenAI GPT-4o-mini', desc: 'Chatbot (Luna) + conversation summaries' },
-              { label: 'Cloud', name: 'AWS', desc: 'EC2, RDS, ElastiCache, S3, Nginx' },
+              { label: 'Hosting', name: 'Fasthosts VPS', desc: 'Ubuntu, PostgreSQL, Redis, Nginx, Let’s Encrypt' },
             ].map(t => (
               <div key={t.label} className={s.techCard}>
                 <div className={s.techLabel}>{t.label}</div>
@@ -614,7 +614,7 @@ export default function HomePage() {
             <div className={s.valueCard}>
               <div className={s.valueStat}>£4,700</div>
               <div className={s.valueTitle}>Annual Savings</div>
-              <div className={s.valueText}>vs. Intercom for a 10-person team at £39/seat/month. Scales linearly.</div>
+            <div className={s.valueText}>vs. Intercom for a 10-person team at £39/seat/month. Scales linearly.</div>
             </div>
             <div className={s.valueCard}>
               <div className={s.valueStat}>30 days</div>

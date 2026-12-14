@@ -44,7 +44,7 @@ export default function SiteFooter() {
       </div>
 
       <div className={s.bottom}>
-        <span>&copy; {new Date().getFullYear()} Chatr. Built with React 19, Next.js 16, Node.js, PostgreSQL, Redis &amp; AWS.</span>
+        <span>&copy; {new Date().getFullYear()} Chatr. Built with React 19, Next.js 16, Node.js, PostgreSQL, Redis &amp; a Fasthosts VPS.</span>
         <div className={s.stats}>
           <span className={s.stat}><span>120,000+</span> lines of code</span>
           <span className={s.stat}><span>3,000+</span> tests</span>

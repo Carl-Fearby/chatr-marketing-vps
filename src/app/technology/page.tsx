@@ -15,7 +15,7 @@ const STACK = [
   { label: 'Database', name: 'PostgreSQL 16', desc: 'Prisma ORM with 9 models, type-safe queries, automatic migrations, indexed for fast lookups.' },
   { label: 'Caching', name: 'Redis 7', desc: 'Presence tracking, rate limiting, pub/sub across instances, token blacklisting, session management.' },
   { label: 'AI', name: 'OpenAI GPT-4o-mini', desc: 'Luna chatbot assistant, automatic conversation summaries, streaming token-by-token responses.' },
-  { label: 'Cloud', name: 'AWS Infrastructure', desc: 'EC2 (PM2 cluster), RDS (managed Postgres), ElastiCache (Redis), S3 (media), Nginx reverse proxy.' },
+  { label: 'Hosting', name: 'Fasthosts VPS', desc: 'Ubuntu VPS with native PostgreSQL, Redis, Nginx reverse proxy, and Let’s Encrypt HTTPS.' },
 ];
 
 const PIPELINE_STEPS = [
@@ -173,7 +173,7 @@ export default function TechnologyPage() {
 
           <div className={s.grid3}>
             {[
-              { icon: 'fa-terminal', color: s.iconBlue, title: 'One Command Setup', text: 'Run bash dev.sh — Docker spins up PostgreSQL and Redis, migrations run, all five servers start with hot reload. Ready in under 60 seconds.' },
+              { icon: 'fa-terminal', color: s.iconBlue, title: 'One Command Setup', text: 'Run bash dev.sh — native PostgreSQL and Redis are checked, migrations run, and all development servers start with hot reload.' },
               { icon: 'fa-shield-alt', color: s.iconPurple, title: 'TypeScript Strict Mode', text: 'Every file — frontend, backend, and widget — is strict TypeScript. No implicit any, full type inference, and Prisma-generated types for the database.' },
               { icon: 'fa-vial', color: s.iconGreen, title: 'Three-Tier Testing', text: '3,000+ tests across Jest (unit/integration) and Playwright (E2E). 99% frontend coverage. Tests run in parallel and complete in under 30 seconds.' },
               { icon: 'fa-sync', color: s.iconOrange, title: 'Hot Reload Everything', text: 'Frontend (Next.js Fast Refresh), backend (nodemon), and widget (esbuild watcher) — all live-reload on save. No manual restarts.' },
@@ -197,7 +197,7 @@ cd chatr
 cp .env.example .env
 bash dev.sh
 
-# ✅ PostgreSQL + Redis running (Docker)
+# ✅ PostgreSQL + Redis running locally
 # ✅ Migrations applied
 # ✅ Frontend on localhost:3000
 # ✅ Backend on localhost:3001
@@ -427,24 +427,24 @@ socket.on("user:typing", ({ userId }) => {
           <div className={`${s.sectionTag} ${s.sectionCenter}`}>Deployment</div>
           <h2 className={`${s.sectionH2} ${s.sectionCenter}`}>Deploy anywhere</h2>
           <p className={`${s.sectionP} ${s.sectionPCenter} ${s.sectionCenter}`}>
-            Run locally with Docker, deploy to AWS with one command, or host on any cloud provider.
+              Run locally with native PostgreSQL and Redis, then deploy to a VPS or any cloud provider.
             The stack is standard — no proprietary lock-in.
           </p>
 
           <div className={s.grid3}>
             <div className={s.card} style={{ textAlign: 'center' }}>
               <div className={`${s.cardIcon} ${s.iconBlue}`} style={{ margin: '0 auto 1rem' }}><i className="fab fa-docker" aria-hidden="true" /></div>
-              <div className={s.cardTitle}>Local (Docker)</div>
+              <div className={s.cardTitle}>Local development</div>
               <div className={s.cardText}>
-                <code style={{ fontSize: '0.82rem' }}>bash dev.sh</code> — Docker Compose spins up PostgreSQL and Redis.
+                <code style={{ fontSize: '0.82rem' }}>bash dev.sh</code> — checks native PostgreSQL and Redis, runs migrations, and starts the development servers.
                 All servers start with hot reload. Development ready in under 60 seconds.
               </div>
             </div>
             <div className={s.card} style={{ textAlign: 'center' }}>
               <div className={`${s.cardIcon} ${s.iconOrange}`} style={{ margin: '0 auto 1rem' }}><i className="fab fa-aws" aria-hidden="true" /></div>
-              <div className={s.cardTitle}>AWS (Production)</div>
+              <div className={s.cardTitle}>Fasthosts VPS (Production)</div>
               <div className={s.cardText}>
-                <code style={{ fontSize: '0.82rem' }}>bash aws.sh</code> — Deploys to EC2 with RDS, ElastiCache, S3, Nginx,
+                <code style={{ fontSize: '0.82rem' }}>bash deploy.sh</code> — Deploys the app and marketing site to Ubuntu with PostgreSQL, Redis, Nginx,
                 SSL, and PM2 cluster mode.
               </div>
             </div>

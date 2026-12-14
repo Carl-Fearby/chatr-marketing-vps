@@ -260,9 +260,9 @@ export default function ProductPage() {
         {/* ─── 1. Executive Summary ─────────────────────────── */}
         <Sec id="executive-summary">
           <H1>1. Executive Summary</H1>
-          <P bold>Chatr is a fully functional, production-deployed, real-time messaging platform that demonstrates the breadth of a funded engineering team — delivered by a single developer in 30 days. It is not a prototype or proof of concept. It is a working product with 50+ user-facing features, 3,000+ automated tests, and a deployment running on AWS infrastructure.</P>
+          <P bold>Chatr is a fully functional, production-deployed, real-time messaging platform that demonstrates the breadth of a funded engineering team — delivered by a single developer in 30 days. It is not a prototype or proof of concept. It is a working product with 50+ user-facing features, 3,000+ automated tests, and a deployment running on a Fasthosts VPS.</P>
           <P>For a commercial audience, Chatr shows what a complete product looks like when messaging, AI, and customer support converge into a single platform. Its embeddable chat widget allows any business to add real-time customer support to their website with a single line of code — competing directly with tools like Intercom (£39–£99/seat/month) at zero recurring cost.</P>
-          <P>For a technical audience, Chatr demonstrates mastery across frontend development (React 19, Next.js 16), backend engineering (Node.js, Express, Socket.IO), database design (PostgreSQL, Prisma), caching infrastructure (Redis), AI integration (OpenAI GPT-4o-mini), cloud deployment (AWS), and automated testing (Jest, Playwright). Every layer is production-grade, documented, and covered by automated tests.</P>
+          <P>For a technical audience, Chatr demonstrates mastery across frontend development (React 19, Next.js 16), backend engineering (Node.js, Express, Socket.IO), database design (PostgreSQL, Prisma), caching infrastructure (Redis), AI integration (OpenAI GPT-4o-mini), VPS deployment (Fasthosts), and automated testing (Jest, Playwright). Every layer is production-grade, documented, and covered by automated tests.</P>
           <Callout>This page serves as both a commercial presentation and a technical reference. Each section explains what a feature does, why it matters commercially, and how it is implemented technically.</Callout>
         </Sec>
 
@@ -338,7 +338,7 @@ export default function ProductPage() {
 
           <H3>Voice Messages</H3>
           <P>Users record voice notes directly from the chat input bar. Voice messages display an interactive waveform visualisation, duration counter, and playback controls. The sender receives a "listened" receipt when the recipient plays the message.</P>
-          <Tech>Recorded using the Web Audio API and MediaRecorder, encoded as WebM/Opus, uploaded to AWS S3. Waveform pre-computed during recording. Cached locally in IndexedDB for offline replay.</Tech>
+          <Tech>Recorded using the Web Audio API and MediaRecorder, encoded as WebM/Opus, uploaded to configurable object storage. Waveform pre-computed during recording. Cached locally in IndexedDB for offline replay.</Tech>
 
           <H3>Image Sharing</H3>
           <P>Images appear as inline previews. Tapping opens a fullscreen lightbox with pinch-to-zoom on mobile. Server-side Sharp processing generates thumbnail, medium, and full-resolution variants.</P>
@@ -609,7 +609,7 @@ export default function ProductPage() {
           <P>Presence tracking, rate limiting, token blacklisting, and cross-instance pub/sub via Socket.IO Redis adapter.</P>
           <P bold>AI — OpenAI GPT-4o-mini.</P>
           <P>Chatbot (Luna) and automatic conversation summaries.</P>
-          <P bold>Storage — AWS S3.</P>
+          <P bold>Storage — configurable S3-compatible object storage.</P>
           <P>Media storage. Sharp generates multi-resolution image variants on upload.</P>
         </Sec>
 
@@ -662,7 +662,7 @@ export default function ProductPage() {
             { prefix: 'S3 —', text: 'Media storage with server-side encryption and lifecycle policies.' },
             { prefix: 'Nginx —', text: 'Reverse proxy, TLS termination, WebSocket upgrade handling.' },
           ]} />
-          <P>Runs locally via Docker Compose in a single command. Development and production environments are architecturally identical.</P>
+          <P>Runs locally with native PostgreSQL and Redis in a single command. Development and production environments use the same Node.js, database, cache, and reverse-proxy architecture.</P>
         </Sec>
 
         {/* ─── 12. Quality Assurance ───────────────────────── */}
@@ -718,7 +718,7 @@ export default function ProductPage() {
             { prefix: 'API Docs —', text: 'Interactive Swagger UI for all 88 REST endpoints.' },
             { prefix: 'Storybook —', text: '69 component stories with dark and light theme variants. Visual documentation for every UI component.' },
             { prefix: 'Log Viewer —', text: 'In-app logs with filtering, search, and severity levels.' },
-            { prefix: 'Docker Compose —', text: 'git clone to running app in under 2 minutes.' },
+            { prefix: 'Native services —', text: 'git clone to running app in under 2 minutes.' },
           ]} />
         </Sec>
 
@@ -741,7 +741,7 @@ export default function ProductPage() {
               ['Frontend coverage', '99%'],
               ['Backend coverage', '73%'],
               ['E2E browsers', 'Chrome + iPhone 14'],
-              ['Deployment', 'AWS'],
+              ['Deployment', 'Fasthosts VPS'],
               ['Offline support', 'IndexedDB + queue'],
               ['Development time', '30 days'],
               ['Total commits', '243'],
@@ -763,7 +763,7 @@ export default function ProductPage() {
           <P>3,000+ tests across three tiers. 99% frontend and 73% backend coverage. Custom dashboard visualises test results, code health, and security in real time.</P>
 
           <H2>It Is Built on Proven Technology</H2>
-          <P>React 19, Next.js 16, Node.js, PostgreSQL, Redis, AWS — the same stack trusted by Slack, Shopify, Netflix, and Uber. Any JavaScript developer can be productive on day one.</P>
+          <P>React 19, Next.js 16, Node.js, PostgreSQL, Redis, and Socket.IO — deployed on a Fasthosts VPS with Nginx and Let&rsquo;s Encrypt. Any JavaScript developer can be productive on day one.</P>
 
           <H2>It Scales Without Rewriting</H2>
           <P>PM2 cluster mode, Socket.IO Redis adapter, managed PostgreSQL, S3. Scaling means adding servers, not rewriting architecture.</P>

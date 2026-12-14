@@ -183,7 +183,7 @@ export default function PricingPage() {
                 <li><i className="fas fa-check" aria-hidden="true" /> Additional hours at £12/hr</li>
                 <li><i className="fas fa-check" aria-hidden="true" /> 24-hour response time</li>
                 <li><i className="fas fa-check" aria-hidden="true" /> Email &amp; video call support</li>
-                <li><i className="fas fa-check" aria-hidden="true" /> AWS deployment assistance</li>
+                <li><i className="fas fa-check" aria-hidden="true" /> VPS and cloud deployment assistance</li>
               </ul>
               <Link href="/contact" className={s.btnPrimary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
                 <i className="fas fa-rocket" aria-hidden="true" /> Get Started
@@ -213,7 +213,7 @@ export default function PricingPage() {
 
           <div className={s.highlight}>
             <p>
-              <strong>What&rsquo;s included in support:</strong> Setup and installation, AWS/cloud deployment, environment
+              <strong>What&rsquo;s included in support:</strong> Setup and installation, VPS/cloud deployment, environment
               configuration, database migrations, Nginx &amp; SSL setup, widget integration, custom branding, feature
               customisation, performance tuning, troubleshooting, and architecture guidance. Anything you need to get
               Chatr working for your business.
@@ -261,7 +261,7 @@ export default function PricingPage() {
 
         <div className={s.highlight}>
           <p>
-            <strong>Infrastructure cost:</strong> A single AWS EC2 t3.small (~£15/month) runs the entire
+            <strong>Infrastructure cost:</strong> A single VPS (from around £15/month) runs the entire
             Chatr platform — backend, frontend, and widget. Add RDS and ElastiCache for managed databases
             and you&rsquo;re still under £100/month total, regardless of team size.
           </p>
@@ -352,7 +352,7 @@ export default function PricingPage() {
           <div className={s.highlight}>
             <p>
               <strong>Total cost of ownership:</strong> Chatr costs nothing to license. Your only expense is infrastructure —
-              a single AWS EC2 instance (from ~£15/month) runs the entire platform. Compare that to £39–99/seat/month
+              a single VPS (from around £15/month) runs the entire platform. Compare that to £39–99/seat/month
               for Intercom, Drift, or Zendesk.
             </p>
           </div>
@@ -386,7 +386,7 @@ export default function PricingPage() {
               ['DevOps / Infrastructure Engineer', '2 months', '£12,000–£18,000'],
               ['QA / Test Engineer', '3 months', '£15,000–£22,000'],
               ['Project Manager', '6 months', '£20,000–£30,000'],
-              ['AWS Infrastructure (dev + staging + prod)', '6 months', '£3,000–£6,000'],
+              ['VPS Infrastructure (dev + staging + production)', '6 months', 'From around £90'],
               ['Third-party services (email, SMS, AI)', '6 months', '£1,500–£3,000'],
             ].map(([role, duration, cost]) => (
               <tr key={role}>
@@ -472,7 +472,7 @@ export default function PricingPage() {
 
         <div className={s.grid3}>
           {[
-            { icon: 'fa-box-open', color: s.iconBlue, title: 'Ship-Ready IP', text: '120,000+ lines of TypeScript across frontend, backend, widget, and tooling. 3,000+ automated tests. Deployed on AWS.' },
+            { icon: 'fa-box-open', color: s.iconBlue, title: 'Ship-Ready IP', text: '120,000+ lines of TypeScript across frontend, backend, widget, and tooling. 3,000+ automated tests. Deployed on a production VPS.' },
             { icon: 'fa-pound-sign', color: s.iconGreen, title: 'Revenue Potential', text: 'The embeddable widget competes directly with Intercom (£39–99/seat/month). Offer it as SaaS, sell per-instance licenses, or bundle with your product.' },
             { icon: 'fa-cogs', color: s.iconPurple, title: 'Integration Ready', text: 'REST API with 88 endpoints, 85+ WebSocket events, Prisma ORM, and modular architecture. Integrate into existing products or operate standalone.' },
           ].map(f => (
