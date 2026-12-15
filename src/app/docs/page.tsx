@@ -490,6 +490,7 @@ export default function DocsPage() {
           `This file may have been moved, renamed, or deleted. Try using the sidebar or search to find what you\'re looking for.`
         );
       } else {
+        setSelectedFile(data.path);
         setContent(data.content || '');
       }
 

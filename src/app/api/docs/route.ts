@@ -11,9 +11,37 @@ const DOCS_PATH = (() => {
   return candidates.find(p => fs.existsSync(p)) || candidates[0];
 })();
 
+// A case-only rename can leave both versions on a Linux host. Use the
+// same file for the sidebar, search and direct links, preferring SCHEMA.md
+// over Schema.md when both exist.
+function docEntries(dirPath: string) {
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  const files = new Map<string, string>();
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+    const key = entry.name.toLowerCase();
+    const current = files.get(key);
+    if (!current || entry.name < current) files.set(key, entry.name);
+  }
+  return entries.filter(entry => entry.isDirectory() || files.get(entry.name.toLowerCase()) === entry.name);
+}
+
+function resolveDocPath(filePath: string) {
+  const segments = filePath.split('/');
+  let relative = '';
+  for (const [i, segment] of segments.entries()) {
+    const entries = docEntries(path.join(DOCS_PATH, relative));
+    const match = entries.find(entry => entry.name === segment)
+      ?? entries.find(entry => entry.name.toLowerCase() === segment.toLowerCase());
+    if (!match || match.isFile() !== (i === segments.length - 1)) return null;
+    relative = path.join(relative, match.name);
+  }
+  return relative;
+}
+
 // Helper to read directory structure recursively
 function readDirStructure(dirPath: string, basePath: string = ''): any {
-  const items = fs.readdirSync(dirPath, { withFileTypes: true });
+  const items = docEntries(dirPath);
   const structure: any = {
     files: [],
     folders: []
@@ -54,25 +82,19 @@ export async function GET(request: NextRequest) {
 
     // If file parameter is provided, return file content
     if (filePath) {
-      const fullPath = path.join(DOCS_PATH, filePath);
-
-      // Security: Prevent directory traversal
-      if (!fullPath.startsWith(DOCS_PATH)) {
-        return NextResponse.json({ error: 'Invalid file path' }, { status: 400 });
-      }
-
-      if (!fs.existsSync(fullPath)) {
+      const resolved = resolveDocPath(filePath);
+      if (!resolved) {
         return NextResponse.json({ error: 'File not found' }, { status: 404 });
       }
 
-      let content = fs.readFileSync(fullPath, 'utf-8');
+      let content = fs.readFileSync(path.join(DOCS_PATH, resolved), 'utf-8');
 
       // Replace product name placeholders with actual product name
       // Replace both "Chatr" and "Chatrr" with the product name
       content = content.replace(/Chatrr/g, productName);
       content = content.replace(/Chatr/g, productName);
 
-      return NextResponse.json({ content, path: filePath });
+      return NextResponse.json({ content, path: resolved });
     }
 
     // Otherwise, return directory structure
