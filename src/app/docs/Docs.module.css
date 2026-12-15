@@ -1,3 +1,7 @@
+.sidebar a {
+  text-decoration: none;
+}
+
 .sidebar .folderLabel, .sidebar .folderToggle {
   color: inherit;
   background: transparent;
