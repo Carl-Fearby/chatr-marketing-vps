@@ -2,7 +2,6 @@ const nav = document.querySelector("nav"),
   menu = document.querySelector("#toggle");
 if (window.parent !== window && !document.documentElement.classList.contains("header-only")) {
   window.addEventListener("wheel", (event) => {
-    if (document.querySelector("dialog[open]")?.contains(event.target)) return;
     try {
       window.parent.scrollBy(event.deltaX, event.deltaY);
       event.preventDefault();
@@ -196,22 +195,3 @@ document.addEventListener("keydown", (e) => {
     menu.focus();
   }
 });
-const modal = document.querySelector("dialog"),
-  input = modal.querySelector("input"),
-  thread = modal.querySelector(".thread");
-document.querySelector("#demo").onclick = () => {
-  modal.showModal();
-  input.focus();
-};
-document.querySelector("#close").onclick = () => modal.close();
-modal.querySelector("form").onsubmit = (e) => {
-  e.preventDefault();
-  if (!input.value.trim()) return;
-  const p = document.createElement("p");
-  p.className = "mine";
-  p.textContent = input.value;
-  thread.append(p);
-  input.value = "";
-  input.focus();
-  thread.scrollTop = thread.scrollHeight;
-};

@@ -71,8 +71,7 @@ nav,
 .btn,
 .actions,
 .benefit,
-.label,
-form {
+.label {
   display: flex;
   align-items: center;
 }
@@ -104,8 +103,7 @@ summary:after {
 details {
   position: relative;
 }
-details div,
-dialog {
+details div {
   background: #091932;
   border: 1px solid #31547b;
   border-radius: 15px;
@@ -408,64 +406,6 @@ h2 {
   color: #d2e7ff;
   letter-spacing: -0.025em;
   margin-top: calc(12 * var(--unit));
-}
-dialog {
-  padding: 24px;
-  width: min(440px, 94vw);
-  color: white;
-  font: 16px Inter;
-}
-dialog::backdrop {
-  background: #010815c9;
-  backdrop-filter: blur(6px);
-}
-dialog h2 {
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-dialog > p {
-  font-size: 13px;
-  color: #bfddff;
-}
-#close {
-  float: right;
-  font-size: 27px;
-}
-.thread {
-  height: 235px;
-  overflow: auto;
-  margin: 18px 0;
-}
-.thread p {
-  width: fit-content;
-  max-width: 90%;
-  padding: 10px;
-  border-radius: 12px;
-  background: #203352;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-}
-.thread .mine {
-  margin-left: auto;
-  background: #0055db;
-}
-form {
-  gap: 8px;
-}
-input {
-  min-width: 0;
-  flex: 1;
-  background: #122544;
-  color: white;
-  border: 1px solid #3975a9;
-  border-radius: 10px;
-  padding: 12px;
-  font: inherit;
-}
-form .btn {
-  height: 45px;
-  padding: 0 16px;
-  border-radius: 10px;
 }
 @media (max-width: 1100px) {
   .benefits {
