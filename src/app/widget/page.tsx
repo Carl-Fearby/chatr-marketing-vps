@@ -135,9 +135,30 @@ export default function WidgetPage() {
                 <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /> See the support workspace
               </a>
             </div>
-            <div className={s.screenshotRow} style={{ marginTop: 0 }}>
-              <Image src={`${SS}/45-admin-contacts.png`} alt="Chatr Live Visitors support back office" width={1200} height={900}
-                className={s.screenshotWide} style={{ width: '100%', height: 'auto' }} />
+            <div style={{ background: '#06152f', border: '1px solid #21446e', borderRadius: 18, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,.28)' }} aria-label="Live Visitors workspace preview">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid #21446e', color: '#f4f8ff', fontWeight: 700 }}>
+                <span>‹</span><span>Live Visitors</span><span style={{ color: '#2ee6c5', fontSize: '.8rem' }}>● Live</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.35fr 1.15fr', minHeight: 330 }}>
+                <div style={{ padding: '1rem', borderRight: '1px solid #21446e' }}>
+                  <small style={{ color: '#8fa9c8' }}>ACTIVE VISITORS</small>
+                  {['Anonymous visitor', 'Returning visitor', 'Project Alpha'].map((name, i) => <div key={name} style={{ marginTop: '.8rem', padding: '.7rem', borderRadius: 10, background: i === 0 ? '#102e56' : '#091d3c', color: '#d9e8fb', fontSize: '.82rem' }}><strong>{name}</strong><br /><span style={{ color: '#2ee6c5' }}>● online</span><span style={{ color: '#8fa9c8' }}> · /pricing</span></div>)}
+                </div>
+                <div style={{ padding: '1rem', borderRight: '1px solid #21446e', color: '#d9e8fb' }}>
+                  <small style={{ color: '#8fa9c8' }}>VISITOR DETAILS</small>
+                  <h3 style={{ margin: '.8rem 0', color: '#f4f8ff' }}>Anonymous visitor</h3>
+                  <p style={{ margin: '.55rem 0' }}><span style={{ color: '#8fa9c8' }}>CURRENT PAGE</span><br />chatr-app.online/pricing</p>
+                  <p style={{ margin: '.55rem 0' }}><span style={{ color: '#8fa9c8' }}>DEVICE</span><br />Safari · macOS · Europe/London</p>
+                  <p style={{ margin: '.55rem 0' }}><span style={{ color: '#8fa9c8' }}>LOCATION</span><br />Warwick, England, GB</p>
+                  <p style={{ margin: '.55rem 0' }}><span style={{ color: '#8fa9c8' }}>SITE HISTORY</span><br />Home → Pricing → Docs</p>
+                </div>
+                <div style={{ padding: '1rem', color: '#d9e8fb' }}>
+                  <small style={{ color: '#8fa9c8' }}>LIVE CHAT</small>
+                  <div style={{ marginTop: '1.5rem', padding: '.8rem', borderRadius: 12, background: '#397de8', color: '#fff' }}>Hi — how can we help?</div>
+                  <div style={{ marginTop: '.7rem', padding: '.8rem', borderRadius: 12, background: '#10243f' }}>I have a question about your plans.</div>
+                  <div style={{ marginTop: 'auto', paddingTop: '4rem', color: '#2ee6c5', fontSize: '.85rem' }}>Reply from the workspace →</div>
+                </div>
+              </div>
             </div>
           </div>
           <p className={s.screenshotCaption}>Live Visitors — browsing context, device details, site history and live chat</p>
