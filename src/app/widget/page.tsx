@@ -114,6 +114,36 @@ export default function WidgetPage() {
         </div>
       </div>
 
+      {/* ── Support Back Office ───────────────────────────── */}
+      <div className={s.sectionAlt}>
+        <div className={s.section}>
+          <div className={s.grid2}>
+            <div>
+              <p className={s.sectionTag}>Support back office</p>
+              <h2 className={s.sectionH2}>See every visitor. Help in real time.</h2>
+              <p className={s.sectionP}>
+                Widget conversations arrive in the Chatr Live Visitors workspace, where your team
+                can see who is online, what they are viewing, and the full conversation in one place.
+              </p>
+              <ul className={s.checkList}>
+                <li><i className="fas fa-check" aria-hidden="true" /> Live visitor presence and active conversations</li>
+                <li><i className="fas fa-check" aria-hidden="true" /> Current page, entry page, referrer and site history</li>
+                <li><i className="fas fa-check" aria-hidden="true" /> Browser, device, network and approximate location</li>
+                <li><i className="fas fa-check" aria-hidden="true" /> Reply, request details and manage the conversation without leaving Chatr</li>
+              </ul>
+              <a href="https://app.chatr-app.online/app/admin" className={s.btnSecondary}>
+                <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /> See the support workspace
+              </a>
+            </div>
+            <div className={s.screenshotRow} style={{ marginTop: 0 }}>
+              <Image src={`${SS}/45-admin-contacts.png`} alt="Chatr Live Visitors support back office" width={1200} height={900}
+                className={s.screenshotWide} style={{ width: '100%', height: 'auto' }} />
+            </div>
+          </div>
+          <p className={s.screenshotCaption}>Live Visitors — browsing context, device details, site history and live chat</p>
+        </div>
+      </div>
+
       {/* ── Embed Code ──────────────────────────────────── */}
       <div className={s.sectionAlt}>
         <div className={s.section}>
