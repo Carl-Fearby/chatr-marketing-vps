@@ -1,14 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
+import AuthPanel from '@/components/panels/AuthPanel/AuthPanel';
 import s from './SiteFooter.module.css';
 
 export default function SiteFooter() {
+  const [registerOpen, setRegisterOpen] = useState(false);
   const openRegister = () => {
-    window.dispatchEvent(new CustomEvent('chatr:open-auth', { detail: { view: 'register' } }));
+    setRegisterOpen(true);
   };
 
   return (
+    <>
     <footer className={s.footer}>
       <div className={s.inner}>
         <div className={s.brand}>
@@ -35,7 +39,7 @@ export default function SiteFooter() {
 
         <div className={s.col}>
           <div className={s.colTitle}>Get Started</div>
-          <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer"><i className="fab fa-github" aria-hidden="true" style={{ marginRight: 6 }} />GitHub</a>
+          <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer"><i className="fab fa-github" aria-hidden="true" style={{ marginRight: 6 }} />GitHub</a>
           <Link href="/contact">Paid Support</Link>
           <Link href="/contact">Contact</Link>
           <a href={process.env.NEXT_PUBLIC_APP_URL || 'https://app.chatr-app.online'}>Open App</a>
@@ -48,9 +52,10 @@ export default function SiteFooter() {
         <div className={s.stats}>
           <span className={s.stat}><span>120,000+</span> lines of code</span>
           <span className={s.stat}><span>3,000+</span> tests</span>
-          <span className={s.stat}><span>30</span> days</span>
         </div>
       </div>
     </footer>
+    <AuthPanel isOpen={registerOpen} onClose={() => setRegisterOpen(false)} initialView="register" />
+    </>
   );
 }

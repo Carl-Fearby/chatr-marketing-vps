@@ -13,6 +13,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import SiteNav from '@/components/site/SiteNav';
+import SiteFooter from '@/components/site/SiteFooter';
 import docStyles from './Docs.module.css';
 
 // ── Glossary term highlighting ────────────────────────────────────────────────
@@ -112,7 +113,7 @@ const MermaidDiagram = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div style={{ padding: '2rem', color: '#60a5fa', fontFamily: 'monospace' }}>
+      <div style={{ padding: '2rem', color: '#42faff', fontFamily: 'monospace' }}>
         Loading diagram…
       </div>
     ),
@@ -285,17 +286,17 @@ export default function DocsPage() {
     const displayLang = language ? (langLabel[language] ?? language.toUpperCase()) : 'Plain';
 
     return (
-      <div style={{ position: 'relative', margin: '1.25rem 0', borderRadius: '0.5rem', overflow: 'hidden', border: '1px solid rgba(59, 130, 246, 0.25)' }}>
+      <div style={{ position: 'relative', margin: '1.25rem 0', borderRadius: '0.5rem', overflow: 'hidden', border: '1px solid rgba(0, 134, 255, 0.25)' }}>
         {/* Header bar */}
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid rgba(59, 130, 246, 0.2)',
+          background: 'rgba(2, 13, 33, 0.95)',
+          borderBottom: '1px solid rgba(0, 134, 255, 0.2)',
           padding: '6px 12px',
         }}>
           <span style={{
             fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em',
-            color: '#60a5fa', textTransform: 'uppercase', fontFamily: 'ui-monospace, monospace',
+            color: '#42faff', textTransform: 'uppercase', fontFamily: 'ui-monospace, monospace',
           }}>
             {displayLang}
           </span>
@@ -303,10 +304,10 @@ export default function DocsPage() {
             onClick={handleCopy}
             style={{
               display: 'flex', alignItems: 'center', gap: '5px',
-              background: copied ? 'rgba(34, 197, 94, 0.15)' : 'rgba(59, 130, 246, 0.1)',
-              border: `1px solid ${copied ? 'rgba(34, 197, 94, 0.4)' : 'rgba(59, 130, 246, 0.3)'}`,
+              background: copied ? 'rgba(34, 197, 94, 0.15)' : 'rgba(0, 134, 255, 0.1)',
+              border: `1px solid ${copied ? 'rgba(34, 197, 94, 0.4)' : 'rgba(0, 134, 255, 0.3)'}`,
               borderRadius: '4px', padding: '3px 8px', cursor: 'pointer',
-              color: copied ? '#4ade80' : '#93c5fd',
+              color: copied ? '#4ade80' : '#cbe2fc',
               fontSize: '11px', fontWeight: 500,
               transition: 'all 0.15s ease',
             }}
@@ -322,7 +323,7 @@ export default function DocsPage() {
           customStyle={{
             margin: 0,
             borderRadius: 0,
-            background: 'rgba(15, 23, 42, 0.85)',
+            background: 'rgba(6, 22, 48, 0.88)',
             fontSize: '13px',
             lineHeight: '1.6',
             padding: '1rem 1.25rem',
@@ -731,7 +732,7 @@ export default function DocsPage() {
             fontSize: '0.875rem',
             cursor: 'pointer',
             borderRadius: '0.25rem',
-            background: isActive ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
+            background: isActive ? 'rgba(0, 190, 255, 0.1)' : 'transparent',
             transition: 'background 0.2s',
             display: 'flex',
             alignItems: 'center',
@@ -739,7 +740,7 @@ export default function DocsPage() {
             minWidth: 0,
           }}
           onMouseEnter={(e) => {
-            if (!isActive) e.currentTarget.style.background = 'rgba(59, 130, 246, 0.1)';
+            if (!isActive) e.currentTarget.style.background = 'rgba(0, 134, 255, 0.1)';
           }}
           onMouseLeave={(e) => {
             if (!isActive) e.currentTarget.style.background = 'transparent';
@@ -784,7 +785,7 @@ export default function DocsPage() {
         fontSize: '0.875rem',
         cursor: 'pointer',
         borderRadius: '0.25rem',
-        background: selectedFile === file.path ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
+        background: selectedFile === file.path ? 'rgba(0, 190, 255, 0.1)' : 'transparent',
         transition: 'all 0.2s',
         display: 'flex',
         alignItems: 'center',
@@ -792,7 +793,7 @@ export default function DocsPage() {
         minWidth: 0,
       }}
       onMouseEnter={(e) => {
-        if (selectedFile !== file.path) e.currentTarget.style.background = 'rgba(59, 130, 246, 0.1)';
+        if (selectedFile !== file.path) e.currentTarget.style.background = 'rgba(0, 134, 255, 0.1)';
       }}
       onMouseLeave={(e) => {
         if (selectedFile !== file.path) e.currentTarget.style.background = 'transparent';
@@ -807,14 +808,14 @@ export default function DocsPage() {
   );
 
   return (
-    <div style={{
+    <div className="glassTheme" style={{
       position: 'relative',
       minHeight: '100vh',
       background: 'var(--bg-primary)',
       color: 'var(--text-primary)',
     }}>
       <SiteNav />
-      <main id="main-content" style={{ paddingTop: 64 }}>
+      <main id="main-content" style={{ paddingTop: 'var(--glass-header-height)' }}>
       {/* Show loading screen until mounted and width is loaded */}
       {!mounted ? (
         <div style={{
@@ -851,8 +852,8 @@ export default function DocsPage() {
           overflowX: 'hidden',
           transition: (isDragging || !hasInteracted) ? 'none' : 'width 0.3s ease-in-out',
           position: 'fixed',
-          top: 64,
-          left: 0,
+          top: 'var(--glass-header-height)',
+          left: 'max(0px, calc((100% - var(--marketing-max-width)) / 2))',
           bottom: 0,
           zIndex: 100,
         }}
@@ -913,13 +914,13 @@ export default function DocsPage() {
                           fontSize: '0.875rem',
                           cursor: 'pointer',
                           borderRadius: '0.25rem',
-                          background: selectedFile === file.path ? 'rgba(249, 115, 22, 0.1)' : 'transparent',
+                          background: selectedFile === file.path ? 'rgba(0, 190, 255, 0.1)' : 'transparent',
                           transition: 'all 0.2s',
                           marginBottom: '0.25rem'
                         }}
                         onMouseEnter={(e) => {
                           if (selectedFile !== file.path) {
-                            e.currentTarget.style.background = 'rgba(59, 130, 246, 0.1)';
+                            e.currentTarget.style.background = 'rgba(0, 134, 255, 0.1)';
                           }
                         }}
                         onMouseLeave={(e) => {
@@ -1001,13 +1002,13 @@ export default function DocsPage() {
               bottom: 0,
               width: '4px',
               cursor: 'col-resize',
-              background: isDragging ? 'rgba(249, 115, 22, 0.5)' : 'transparent',
+              background: isDragging ? 'rgba(0, 190, 255, 0.5)' : 'transparent',
               transition: 'background 0.2s',
               zIndex: 10,
             }}
             onMouseEnter={(e) => {
               if (!isDragging) {
-                e.currentTarget.style.background = 'rgba(59, 130, 246, 0.3)';
+                e.currentTarget.style.background = 'rgba(0, 134, 255, 0.3)';
               }
             }}
             onMouseLeave={(e) => {
@@ -1033,9 +1034,9 @@ export default function DocsPage() {
           padding: '0.5rem 1.5rem',
           fontSize: '0.85rem',
           color: 'var(--blue-300)',
-          borderBottom: '1px solid rgba(59, 130, 246, 0.15)',
+          borderBottom: '1px solid rgba(0, 134, 255, 0.15)',
           position: 'sticky',
-          top: 64,
+          top: 'var(--glass-header-height)',
           zIndex: 1001,
           background: 'var(--bg-primary)',
         }}>
@@ -1060,7 +1061,7 @@ export default function DocsPage() {
           >
             {sidebarOpen ? '«' : '»'}
           </button>
-          <span style={{ color: 'rgba(59, 130, 246, 0.3)', userSelect: 'none' }}>|</span>
+          <span style={{ color: 'rgba(0, 134, 255, 0.3)', userSelect: 'none' }}>|</span>
           <a
             href="/docs"
             onClick={(e) => {
@@ -1078,7 +1079,7 @@ export default function DocsPage() {
               whiteSpace: 'nowrap',
               cursor: 'pointer',
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = '#f97316'}
+            onMouseEnter={(e) => e.currentTarget.style.color = '#42faff'}
             onMouseLeave={(e) => e.currentTarget.style.color = 'var(--blue-300)'}
           >
             &lt; Documentation
@@ -1094,7 +1095,7 @@ export default function DocsPage() {
                   const indexPath = `${folderPath}/index.md`;
                   return (
                     <span key={folderPath} style={{ display: 'contents' }}>
-                      <span style={{ color: 'rgba(59, 130, 246, 0.3)', userSelect: 'none' }}>—</span>
+                      <span style={{ color: 'rgba(0, 134, 255, 0.3)', userSelect: 'none' }}>—</span>
                       <a
                         href={`/docs?file=${encodeURIComponent(indexPath)}`}
                         onClick={(e) => {
@@ -1108,7 +1109,7 @@ export default function DocsPage() {
                           whiteSpace: 'nowrap',
                           cursor: 'pointer',
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = '#f97316'}
+                        onMouseEnter={(e) => e.currentTarget.style.color = '#42faff'}
                         onMouseLeave={(e) => e.currentTarget.style.color = 'var(--blue-300)'}
                       >
                         {folder.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
@@ -1116,7 +1117,7 @@ export default function DocsPage() {
                     </span>
                   );
                 })}
-                <span style={{ color: 'rgba(59, 130, 246, 0.3)', userSelect: 'none' }}>—</span>
+                <span style={{ color: 'rgba(0, 134, 255, 0.3)', userSelect: 'none' }}>—</span>
                 <span style={{ color: 'var(--blue-100)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {formatFileName(file)}
                 </span>
@@ -1221,7 +1222,7 @@ export default function DocsPage() {
                               alignItems: 'center',
                               gap: '0.5rem',
                             }}
-                            onMouseEnter={(e) => e.currentTarget.style.color = '#f97316'}
+                            onMouseEnter={(e) => e.currentTarget.style.color = '#42faff'}
                             onMouseLeave={(e) => e.currentTarget.style.color = 'var(--blue-300)'}
                           >
                             <i className={`fad ${link.icon}`} style={{ width: '1.2em', textAlign: 'center' }} />
@@ -1354,7 +1355,7 @@ export default function DocsPage() {
                             <code
                               className={className}
                               style={{
-                                background: 'rgba(59, 130, 246, 0.2)',
+                                background: 'rgba(0, 134, 255, 0.2)',
                                 padding: '0.2rem 0.4rem',
                                 borderRadius: '0.25rem',
                               }}
@@ -1395,24 +1396,7 @@ export default function DocsPage() {
       </>
       )}
       </main>
-      <footer style={{
-        borderTop: '1px solid var(--border-primary)',
-        padding: '1.25rem 2rem',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        fontSize: '0.78rem',
-        color: 'var(--text-tertiary)',
-      }}>
-        <span>&copy; {new Date().getFullYear()} Chatr. MIT License.</span>
-        <div style={{ display: 'flex', gap: '1.5rem' }}>
-          <a href="/" style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}>Home</a>
-          <a href="/features" style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}>Features</a>
-          <a href="/pricing" style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}>Pricing</a>
-          <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}>GitHub</a>
-          <a href="/contact" style={{ color: 'var(--text-tertiary)', textDecoration: 'none' }}>Contact</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

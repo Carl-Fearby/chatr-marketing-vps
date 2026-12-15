@@ -87,7 +87,7 @@ const jsonLd = [
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-horizontal.png`,
     contactPoint: { '@type': 'ContactPoint', contactType: 'technical support', url: `${SITE_URL}/contact` },
-    sameAs: ['https://github.com/neofuture/chatr'],
+    sameAs: ['https://github.com/Carl-Fearby/chatr-vps'],
   },
   {
     '@context': 'https://schema.org',

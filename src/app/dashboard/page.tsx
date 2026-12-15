@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import Link from 'next/link';
 import SiteNav from '@/components/site/SiteNav';
+import SiteFooter from '@/components/site/SiteFooter';
 import { useBodyScroll } from '@/components/site/useBodyScroll';
 import { version } from '@/version';
 import { usePanels } from '@/contexts/PanelContext';
@@ -205,7 +206,7 @@ function TestStatCard({ label, icon, color, panel, onOpen, report, running, cove
   );
 }
 
-function BarChart({ data, maxBars = 60, color = 'linear-gradient(to top,#3b82f6,#60a5fa)' }: { data: { label: string; value: number }[]; maxBars?: number; color?: string }) {
+function BarChart({ data, maxBars = 60, color = 'linear-gradient(to top,#0086ff,#42faff)' }: { data: { label: string; value: number }[]; maxBars?: number; color?: string }) {
   const sliced = data.slice(-maxBars);
   const max = Math.max(...sliced.map(d => d.value), 1);
   return (
@@ -246,7 +247,7 @@ function LangBar({ loc }: { loc: D }) {
   );
 }
 
-function ProgressBar({ value, max, color = '#3b82f6' }: { value: number; max: number; color?: string }) {
+function ProgressBar({ value, max, color = '#0086ff' }: { value: number; max: number; color?: string }) {
   return (
     <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'var(--overlay-subtle)', overflow: 'hidden' }}>
       <div style={{ width: `${Math.min((value / max) * 100, 100)}%`, height: '100%', background: color, borderRadius: 3, transition: 'width 0.3s' }} />
@@ -263,8 +264,8 @@ function Pill({ children }: { children: React.ReactNode }) {
 }
 
 function MethodBadge({ method }: { method: string }) {
-  const colors: Record<string, string> = { GET: '#10b981', POST: '#3b82f6', PUT: '#f59e0b', PATCH: '#8b5cf6', DELETE: '#ef4444' };
-  return <span style={{ fontSize: '0.6rem', padding: '1px 5px', borderRadius: 3, background: colors[method] || '#64748b', color: '#fff', fontWeight: 700, fontFamily: 'monospace', minWidth: 36, textAlign: 'center', display: 'inline-block' }}>{method}</span>;
+  const colors: Record<string, string> = { GET: '#10b981', POST: '#0086ff', PUT: '#f59e0b', PATCH: '#42faff', DELETE: '#ef4444' };
+  return <span style={{ fontSize: '0.6rem', padding: '1px 5px', borderRadius: 3, background: colors[method] || '#9bb8d7', color: '#fff', fontWeight: 700, fontFamily: 'monospace', minWidth: 36, textAlign: 'center', display: 'inline-block' }}>{method}</span>;
 }
 
 // GitHub-style contribution heatmap
@@ -396,7 +397,7 @@ function StaleNag({ generatedAt }: { generatedAt?: string }) {
   );
 }
 
-function LiveSummaryBar({ live, color = '#3b82f6' }: { live: D; color?: string }) {
+function LiveSummaryBar({ live, color = '#0086ff' }: { live: D; color?: string }) {
   const elapsed = Math.round((live.elapsed || 0) / 1000);
   const { completed = 0, passed = 0, failed = 0, retrying = 0 } = live.liveSummary || {};
   return (
@@ -409,7 +410,7 @@ function LiveSummaryBar({ live, color = '#3b82f6' }: { live: D; color?: string }
           <div style={SUB}>tests passed</div>
         </div>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#8b5cf6' }}>{fmtSec(elapsed)}</div>
+          <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#42faff' }}>{fmtSec(elapsed)}</div>
           <div style={SUB}>duration</div>
         </div>
         {failed > 0 && (
@@ -439,7 +440,7 @@ function LiveSummaryBar({ live, color = '#3b82f6' }: { live: D; color?: string }
   );
 }
 
-function LiveTestFeed({ live, color = '#3b82f6' }: { live: D; color?: string }) {
+function LiveTestFeed({ live, color = '#0086ff' }: { live: D; color?: string }) {
   const results: D[] = live.liveResults || [];
   return (
     <div>
@@ -452,10 +453,10 @@ function LiveTestFeed({ live, color = '#3b82f6' }: { live: D; color?: string }) 
             animation: i >= results.length - 3 ? 'liveTestFadeIn 0.4s ease-out' : undefined,
           }}>
             <i className={`fas fa-${r.status === 'passed' ? 'check-circle' : r.status === 'skipped' ? 'minus-circle' : 'times-circle'}`}
-              style={{ color: r.status === 'passed' ? '#10b981' : r.status === 'skipped' ? '#94a3b8' : '#ef4444', fontSize: '0.7rem', width: 14, flexShrink: 0 }} />
-            {r.area && <Badge color={r.area === 'frontend' ? '#3b82f6' : '#10b981'}>{r.area === 'frontend' ? 'FE' : 'BE'}</Badge>}
+              style={{ color: r.status === 'passed' ? '#10b981' : r.status === 'skipped' ? '#9bb8d7' : '#ef4444', fontSize: '0.7rem', width: 14, flexShrink: 0 }} />
+            {r.area && <Badge color={r.area === 'frontend' ? '#0086ff' : '#10b981'}>{r.area === 'frontend' ? 'FE' : 'BE'}</Badge>}
             {(r.retries || 0) > 0 && <Badge color={r.status === 'passed' ? '#f59e0b' : '#ef4444'}>↻ attempt {(r.retries || 0) + 1}/3</Badge>}
-            <code style={{ color: '#60a5fa', minWidth: 100, maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flexShrink: 0 }}
+            <code style={{ color: '#42faff', minWidth: 100, maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flexShrink: 0 }}
               title={r.suite}>{r.suite.replace(/.*\//, '').replace(/\.\w+$/, '')}</code>
             <span style={{ flex: 1, color: r.status === 'passed' ? 'var(--text-secondary)' : '#fca5a5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
               title={r.name}>{r.name}</span>
@@ -469,7 +470,7 @@ function LiveTestFeed({ live, color = '#3b82f6' }: { live: D; color?: string }) 
   );
 }
 
-const PROJECT_COLORS: Record<string, string> = { chromium: '#8b5cf6', mobile: '#ec4899' };
+const PROJECT_COLORS: Record<string, string> = { chromium: '#42faff', mobile: '#ec4899' };
 const PROJECT_LABELS: Record<string, string> = { chromium: 'Chrome', mobile: 'Mobile' };
 
 function groupResultsBySuite(results: D[]): D[] {
@@ -512,9 +513,9 @@ function RunningBanner({ live, startedAt }: { live: D; startedAt: number }) {
       : 'Starting Playwright...';
   return (
     <div style={{ background: 'rgba(168,85,247,0.1)', border: '1px solid rgba(168,85,247,0.3)', borderRadius: 8, padding: '0.75rem 1rem', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: 12 }}>
-      <i className="fad fa-spinner-third fa-spin" style={{ fontSize: '1.1rem', color: '#a855f7' }} />
+      <i className="fad fa-spinner-third fa-spin" style={{ fontSize: '1.1rem', color: '#00c8ff' }} />
       <div style={{ flex: 1, fontSize: '0.85rem' }}>
-        <strong style={{ color: '#a855f7' }}>{phase === 'testing' ? 'Tests running' : 'Preparing'}</strong>
+        <strong style={{ color: '#00c8ff' }}>{phase === 'testing' ? 'Tests running' : 'Preparing'}</strong>
         <span style={{ color: 'var(--text-secondary)', marginLeft: 8 }}>
           {phaseLabel} &middot; {timeStr}
         </span>
@@ -523,7 +524,7 @@ function RunningBanner({ live, startedAt }: { live: D; startedAt: number }) {
   );
 }
 
-function LiveE2EFeed({ live, color = '#a855f7', expandAll = false }: { live: D; color?: string; expandAll?: boolean }) {
+function LiveE2EFeed({ live, color = '#00c8ff', expandAll = false }: { live: D; color?: string; expandAll?: boolean }) {
   const results: D[] = live.liveResults || [];
   const suites = groupResultsBySuite(results);
   return (
@@ -545,7 +546,7 @@ function FilterPills({ options, value, onChange }: { options: { id: string; labe
       {options.map(o => {
         const active = value === o.id;
         const pillColors: Record<string, string> = { failed: '#f87171', flaky: '#f59e0b', retried: '#a78bfa' };
-        const accent = pillColors[o.id] || '#60a5fa';
+        const accent = pillColors[o.id] || '#42faff';
         const accentBg = `${accent}33`;
         const accentBorder = `${accent}66`;
         const isSpecial = o.id in pillColors;
@@ -617,11 +618,11 @@ function SuiteRow({ suite, area, defaultOpen = false, autoExpandFailed = false }
     <div style={{ borderBottom: '1px solid var(--border)' }}>
       <div onClick={() => setOpen(p => !p)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', cursor: 'pointer', fontSize: '0.8rem' }}>
         <i className={`fas fa-${allPassed ? 'check-circle' : 'times-circle'}`} style={{ color: allPassed ? '#10b981' : '#ef4444', fontSize: '0.7rem' }} />
-        {area && <Badge color={area === 'frontend' ? '#3b82f6' : '#10b981'}>{area === 'frontend' ? 'FE' : 'BE'}</Badge>}
+        {area && <Badge color={area === 'frontend' ? '#0086ff' : '#10b981'}>{area === 'frontend' ? 'FE' : 'BE'}</Badge>}
         {projects.map((p) => <Badge key={String(p)} color={PROJECT_COLORS[String(p)] || '#6b7280'}>{PROJECT_LABELS[String(p)] || String(p)}</Badge>)}
         {hasFlaky && <Badge color="#f59e0b">↻ flaky</Badge>}
         {hasRetriedFailures && <Badge color="#ef4444">↻ retried</Badge>}
-        <code title={suite.file} style={{ color: '#60a5fa', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <code title={suite.file} style={{ color: '#42faff', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {suite.file.replace(/^(backend|frontend)\/src\//, '').replace(/^e2e\//, '').replace(/\.spec\.ts$/, '').replace(/\.test\.tsx?$/, '')}
         </code>
         <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)' }}>
@@ -648,7 +649,7 @@ function SuiteRow({ suite, area, defaultOpen = false, autoExpandFailed = false }
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const TODO_COLORS: Record<string, string> = { TODO: '#3b82f6', FIXME: '#ef4444', HACK: '#f59e0b', XXX: '#ec4899', WARN: '#f97316' };
+const TODO_COLORS: Record<string, string> = { TODO: '#0086ff', FIXME: '#ef4444', HACK: '#f59e0b', XXX: '#ec4899', WARN: '#42faff' };
 
 function Section({ title, icon, children, defaultOpen = true, id, style }: { title: string; icon: string; children: React.ReactNode; defaultOpen?: boolean; id?: string; style?: React.CSSProperties }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -698,7 +699,7 @@ function CommitSizeGraph({ commits, maxLines, maxFiles, W, H, PAD, GRAPH_TOP, GR
   const hc = hover ? commits[hover.idx] : null;
   const hType = hc ? getType(hc.message) : '';
   const hNet = hc ? (hc.added || 0) - (hc.deleted || 0) : 0;
-  const hColor = hType ? (typeColors[hType] || '#94a3b8') : '#94a3b8';
+  const hColor = hType ? (typeColors[hType] || '#9bb8d7') : '#9bb8d7';
 
   return (
     <div ref={containerRef} style={{ position: 'relative' }}>
@@ -728,13 +729,13 @@ function CommitSizeGraph({ commits, maxLines, maxFiles, W, H, PAD, GRAPH_TOP, GR
             );
           })}
           <line x1={PAD} y1={netMid} x2={W - PAD} y2={netMid} stroke="var(--overlay-subtle)" strokeWidth={1} />
-          <polyline points={netPts} fill="none" stroke="#60a5fa" strokeWidth={1.5} opacity={0.6} />
-          <text x={W - PAD + 6} y={netMid + 3} fill="#60a5fa" fontSize={8} opacity={0.7}>net {cumNet >= 0 ? '+' : ''}{cumNet.toLocaleString()}</text>
+          <polyline points={netPts} fill="none" stroke="#42faff" strokeWidth={1.5} opacity={0.6} />
+          <text x={W - PAD + 6} y={netMid + 3} fill="#42faff" fontSize={8} opacity={0.7}>net {cumNet >= 0 ? '+' : ''}{cumNet.toLocaleString()}</text>
           <polyline points={deletedPts} fill="none" stroke="#f87171" strokeWidth={1} strokeDasharray="4 2" />
           <polyline points={addedPts} fill="none" stroke="#34d399" strokeWidth={1.5} />
           {commits.map((c: D, i: number) => {
             const type = getType(c.message);
-            const dotColor = typeColors[type] || '#94a3b8';
+            const dotColor = typeColors[type] || '#9bb8d7';
             const cx = PAD + i * step;
             const isHovered = hover?.idx === i;
             return (
@@ -749,7 +750,7 @@ function CommitSizeGraph({ commits, maxLines, maxFiles, W, H, PAD, GRAPH_TOP, GR
                   style={{ transition: 'r 0.15s, stroke-width 0.15s' }} />
                 <circle cx={cx} cy={toY(c.deleted || 0)} r={isHovered ? 3 : 2} fill="#f87171" opacity={isHovered ? 1 : 0.7} />
                 {(c.files || 0) > 20 && (
-                  <text x={cx} y={toY(c.added || 0) - 6} textAnchor="middle" fill="#94a3b8" fontSize={7}>{c.files}f</text>
+                  <text x={cx} y={toY(c.added || 0) - 6} textAnchor="middle" fill="#9bb8d7" fontSize={7}>{c.files}f</text>
                 )}
               </g>
             );
@@ -779,7 +780,7 @@ function CommitSizeGraph({ commits, maxLines, maxFiles, W, H, PAD, GRAPH_TOP, GR
         }}>
           {/* Hash + type badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-            <code style={{ fontSize: '0.7rem', color: '#60a5fa', fontFamily: 'monospace' }}>{hc.hash?.slice(0, 8)}</code>
+            <code style={{ fontSize: '0.7rem', color: '#42faff', fontFamily: 'monospace' }}>{hc.hash?.slice(0, 8)}</code>
             <span style={{
               fontSize: '0.6rem', padding: '1px 6px', borderRadius: 4,
               background: `${hColor}22`, color: hColor,
@@ -832,7 +833,7 @@ function CommitSizeGraph({ commits, maxLines, maxFiles, W, H, PAD, GRAPH_TOP, GR
       <div style={{ display: 'flex', gap: '1.2rem', marginTop: 6, fontSize: '0.72rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
         <span><span style={{ display: 'inline-block', width: 12, height: 3, background: '#34d399', borderRadius: 2, marginRight: 5 }} />Insertions</span>
         <span><span style={{ display: 'inline-block', width: 12, height: 3, background: '#f87171', borderRadius: 2, marginRight: 5, borderTop: '1px dashed #f87171' }} />Deletions</span>
-        <span><span style={{ display: 'inline-block', width: 12, height: 2, background: '#60a5fa', borderRadius: 2, marginRight: 5, opacity: 0.6 }} />Cumulative Net</span>
+        <span><span style={{ display: 'inline-block', width: 12, height: 2, background: '#42faff', borderRadius: 2, marginRight: 5, opacity: 0.6 }} />Cumulative Net</span>
         <span><span style={{ display: 'inline-block', width: 8, height: 8, background: 'rgba(148,163,184,0.15)', borderRadius: 1, marginRight: 5 }} />Files Changed</span>
         <span><span style={{ display: 'inline-block', width: 8, height: 8, background: 'rgba(52,211,153,0.3)', borderRadius: 1, marginRight: 5 }} />Net +/−</span>
         <span style={{ marginLeft: 'auto', fontSize: '0.65rem' }}>dot ring = commit type</span>
@@ -902,10 +903,10 @@ export default function DashboardPage() {
           <div id="sec-health" style={{ ...CARD, marginBottom: '1.5rem' }}>
             <h2 style={H2}><Ico>fad fa-heartbeat</Ico> Code Health</h2>
             <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '1rem' }}>
-              <HealthGauge label="Avg File Size" value={data.health.avgFileSize} max={300} unit=" loc" color="#3b82f6" />
+              <HealthGauge label="Avg File Size" value={data.health.avgFileSize} max={300} unit=" loc" color="#0086ff" />
               <HealthGauge label="Backend Coverage" value={data.backendModules?.length ? +((data.backendTestedCount / data.backendModules.length) * 100).toFixed(0) : 0} max={100} unit="%" color="#10b981" />
               <HealthGauge label="Frontend Coverage" value={data.frontendModules?.length ? +(((data.frontendTestedCount ?? 0) / data.frontendModules.length) * 100).toFixed(0) : 0} max={100} unit="%" color="#f59e0b" />
-              <HealthGauge label="Commits/Day" value={data.health.commitsPerDay} max={10} unit="" color="#8b5cf6" />
+              <HealthGauge label="Commits/Day" value={data.health.commitsPerDay} max={10} unit="" color="#42faff" />
               <HealthGauge label="Largest File" value={data.health.largestFile?.lines || 0} max={1000} unit=" loc" color="#ec4899" />
             </div>
             {data.linesChanged && (
@@ -919,7 +920,7 @@ export default function DashboardPage() {
                   <div style={SUB}>deleted</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: data.linesChanged.net >= 0 ? '#3b82f6' : '#f59e0b' }}>{data.linesChanged.net >= 0 ? '+' : ''}{data.linesChanged.net.toLocaleString()}</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: data.linesChanged.net >= 0 ? '#0086ff' : '#f59e0b' }}>{data.linesChanged.net >= 0 ? '+' : ''}{data.linesChanged.net.toLocaleString()}</div>
                   <div style={SUB}>net</div>
                 </div>
               </div>
@@ -939,7 +940,7 @@ export default function DashboardPage() {
                 if (!a) return null;
                 const total = a.critical + a.high + a.moderate + a.low;
                 if (total === 0) return null;
-                const statusColor = a.critical > 0 ? '#ef4444' : a.high > 0 ? '#f59e0b' : total > 0 ? '#3b82f6' : '#10b981';
+                const statusColor = a.critical > 0 ? '#ef4444' : a.high > 0 ? '#f59e0b' : total > 0 ? '#0086ff' : '#10b981';
                 const statusLabel = a.critical > 0 ? 'CRITICAL' : a.high > 0 ? 'HIGH RISK' : total > 0 ? 'LOW RISK' : 'CLEAN';
                 return (
                   <div key={area} style={{ marginBottom: '0.75rem', padding: '0.6rem', background: 'var(--overlay-subtle)', borderRadius: 6, border: `1px solid ${statusColor}22` }}>
@@ -950,9 +951,9 @@ export default function DashboardPage() {
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                       {[
                         { label: 'Critical', val: a.critical, color: '#ef4444' },
-                        { label: 'High', val: a.high, color: '#f97316' },
+                        { label: 'High', val: a.high, color: '#42faff' },
                         { label: 'Moderate', val: a.moderate, color: '#f59e0b' },
-                        { label: 'Low', val: a.low, color: '#3b82f6' },
+                        { label: 'Low', val: a.low, color: '#0086ff' },
                       ].map(v => (
                         <span key={v.label} style={{ fontSize: '0.7rem', padding: '1px 6px', borderRadius: 3, background: v.val > 0 ? `${v.color}15` : 'var(--overlay-subtle)', color: v.val > 0 ? v.color : 'var(--text-secondary)' }}>
                           {v.label}: {v.val}
@@ -962,7 +963,7 @@ export default function DashboardPage() {
                     {a.details?.length > 0 && (
                       <div style={{ marginTop: 8, maxHeight: 160, overflow: 'auto', fontSize: '0.7rem' }}>
                         {a.details.map((d: D, i: number) => {
-                          const sevColors: Record<string, string> = { critical: '#ef4444', high: '#f97316', moderate: '#f59e0b', low: '#3b82f6', info: '#6b7280' };
+                          const sevColors: Record<string, string> = { critical: '#ef4444', high: '#42faff', moderate: '#f59e0b', low: '#0086ff', info: '#6b7280' };
                           const c = sevColors[d.severity] || '#6b7280';
                           return (
                             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 0', borderBottom: i < a.details.length - 1 ? '1px solid var(--overlay-subtle)' : 'none' }}>
@@ -1039,7 +1040,7 @@ export default function DashboardPage() {
               ].filter(e => e.value).map(e => (
                 <div key={e.label} style={{ fontSize: '0.8rem' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>{e.label} </span>
-                  <code style={{ color: '#60a5fa', fontWeight: 600 }}>{e.value}</code>
+                  <code style={{ color: '#42faff', fontWeight: 600 }}>{e.value}</code>
                 </div>
               ))}
             </div>
@@ -1059,23 +1060,23 @@ export default function DashboardPage() {
                 {(() => {
                   const total = data.commitTypes.reduce((s: number, t: D) => s + t.count, 0);
                   const typeColors: Record<string, string> = {
-                    feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#3b82f6',
-                    refactor: '#8b5cf6', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b',
-                    ci: '#14b8a6', build: '#f97316', other: '#475569',
+                    feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#0086ff',
+                    refactor: '#42faff', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b',
+                    ci: '#14b8a6', build: '#42faff', other: '#31547b',
                   };
                   return (
                     <div>
                       <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', marginBottom: '0.75rem' }}>
                         {data.commitTypes.map((t: D) => (
                           <div key={t.type} title={`${t.type}: ${t.count}`}
-                            style={{ width: `${(t.count / total) * 100}%`, background: typeColors[t.type] || '#475569', transition: 'width 0.3s' }} />
+                            style={{ width: `${(t.count / total) * 100}%`, background: typeColors[t.type] || '#31547b', transition: 'width 0.3s' }} />
                         ))}
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
                         {data.commitTypes.map((t: D) => (
                           <div key={t.type} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.75rem' }}>
-                            <span style={{ width: 8, height: 8, borderRadius: 2, background: typeColors[t.type] || '#475569', flexShrink: 0 }} />
-                            <span style={{ fontWeight: 600, color: typeColors[t.type] || '#94a3b8' }}>{t.type}</span>
+                            <span style={{ width: 8, height: 8, borderRadius: 2, background: typeColors[t.type] || '#31547b', flexShrink: 0 }} />
+                            <span style={{ fontWeight: 600, color: typeColors[t.type] || '#9bb8d7' }}>{t.type}</span>
                             <span style={{ color: 'var(--text-secondary)' }}>{t.count}</span>
                             <span style={{ color: 'var(--text-secondary)', fontSize: '0.65rem' }}>({Math.round((t.count / total) * 100)}%)</span>
                           </div>
@@ -1092,11 +1093,11 @@ export default function DashboardPage() {
               <h2 style={H2}><Ico>fad fa-ruler-combined</Ico> Commit Size</h2>
               <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#3b82f6' }}>{data.commitSizeStats?.avgSize ?? 0}</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#0086ff' }}>{data.commitSizeStats?.avgSize ?? 0}</div>
                   <div style={SUB}>avg lines/commit</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#8b5cf6' }}>{data.commitSizeStats?.avgFiles ?? 0}</div>
+                  <div style={{ fontSize: '1.3rem', fontWeight: 700, color: '#42faff' }}>{data.commitSizeStats?.avgFiles ?? 0}</div>
                   <div style={SUB}>avg files/commit</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
@@ -1110,8 +1111,8 @@ export default function DashboardPage() {
                 const d = data.commitSizeDistribution;
                 const buckets = [
                   { label: '≤10', count: d.tiny, color: '#10b981' },
-                  { label: '11–50', count: d.small, color: '#3b82f6' },
-                  { label: '51–200', count: d.medium, color: '#8b5cf6' },
+                  { label: '11–50', count: d.small, color: '#0086ff' },
+                  { label: '51–200', count: d.medium, color: '#42faff' },
                   { label: '201–500', count: d.large, color: '#f59e0b' },
                   { label: '500+', count: d.huge, color: '#ef4444' },
                 ];
@@ -1178,13 +1179,13 @@ export default function DashboardPage() {
                   const total = (c.added || 0) + (c.deleted || 0);
                   return (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0', borderBottom: i < data.biggestCommits.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                      <span style={{ fontSize: '1rem', fontWeight: 700, color: '#8b5cf6', width: 24, textAlign: 'center', flexShrink: 0 }}>#{i + 1}</span>
-                      <code style={{ fontSize: '0.7rem', color: '#60a5fa', flexShrink: 0, fontWeight: 600 }}>{c.hash}</code>
+                      <span style={{ fontSize: '1rem', fontWeight: 700, color: '#42faff', width: 24, textAlign: 'center', flexShrink: 0 }}>#{i + 1}</span>
+                      <code style={{ fontSize: '0.7rem', color: '#42faff', flexShrink: 0, fontWeight: 600 }}>{c.hash}</code>
                       <span title={c.message} style={{ fontSize: '0.8rem', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.message}</span>
                       <span style={{ fontSize: '0.7rem', color: '#10b981', flexShrink: 0, fontWeight: 600 }}>+{(c.added || 0).toLocaleString()}</span>
                       <span style={{ fontSize: '0.7rem', color: '#ef4444', flexShrink: 0, fontWeight: 600 }}>-{(c.deleted || 0).toLocaleString()}</span>
                       <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', flexShrink: 0 }}>{c.files || 0} files</span>
-                      <span style={{ fontSize: '0.65rem', fontWeight: 700, color: total > 500 ? '#ef4444' : total > 200 ? '#f59e0b' : '#3b82f6', flexShrink: 0 }}>{total.toLocaleString()} Δ</span>
+                      <span style={{ fontSize: '0.65rem', fontWeight: 700, color: total > 500 ? '#ef4444' : total > 200 ? '#f59e0b' : '#0086ff', flexShrink: 0 }}>{total.toLocaleString()} Δ</span>
                     </div>
                   );
                 })}
@@ -1204,8 +1205,8 @@ export default function DashboardPage() {
                   <span key={w.word} style={{
                     fontSize: `${Math.max(0.65, Math.min(1.2, 0.65 + (1 - i / 20) * 0.55))}rem`,
                     padding: '2px 8px', borderRadius: 4,
-                    background: `rgba(59,130,246,${0.1 + (1 - i / 20) * 0.15})`,
-                    color: i < 5 ? '#60a5fa' : 'var(--text-secondary)',
+                    background: `rgba(0,134,255,${0.1 + (1 - i / 20) * 0.15})`,
+                    color: i < 5 ? '#42faff' : 'var(--text-secondary)',
                     fontWeight: i < 3 ? 600 : 400,
                   }}>
                     {w.word} <span style={{ opacity: 0.5 }}>{w.count}</span>
@@ -1221,7 +1222,7 @@ export default function DashboardPage() {
                   <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'capitalize', marginBottom: 4 }}>{area}</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {data.scripts[area].map((s: D) => (
-                      <span key={s.name} title={s.command} style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 4, background: 'var(--overlay-subtle)', color: '#93c5fd', cursor: 'default' }}>
+                      <span key={s.name} title={s.command} style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: 4, background: 'var(--overlay-subtle)', color: '#cbe2fc', cursor: 'default' }}>
                         {s.name}
                       </span>
                     ))}
@@ -1246,9 +1247,9 @@ export default function DashboardPage() {
               return baseline - (Math.sqrt(v) / sqrtMax) * GRAPH_H;
             };
             const typeColors: Record<string, string> = {
-              feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#3b82f6',
-              refactor: '#8b5cf6', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b',
-              ci: '#14b8a6', build: '#f97316',
+              feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#0086ff',
+              refactor: '#42faff', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b',
+              ci: '#14b8a6', build: '#42faff',
             };
             const getType = (msg: string) => {
               const m = msg.match(/^(\w+)[\s(:!]/);
@@ -1294,7 +1295,7 @@ export default function DashboardPage() {
               <div style={{ display: 'flex', flexDirection: 'column', maxHeight: 320, overflow: 'auto', gap: 0 }}>
                 {data.recentCommits.map((c: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.4rem 0', borderBottom: i < data.recentCommits.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                    <code style={{ fontSize: '0.7rem', color: '#60a5fa', flexShrink: 0, fontWeight: 600 }}>{c.hash}</code>
+                    <code style={{ fontSize: '0.7rem', color: '#42faff', flexShrink: 0, fontWeight: 600 }}>{c.hash}</code>
                     <span title={c.message} style={{ fontSize: '0.82rem', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.message}</span>
                     <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', flexShrink: 0 }}>{c.files || 0}f</span>
                     <span style={{ fontSize: '0.7rem', color: '#34d399', flexShrink: 0 }}>+{(c.added || 0).toLocaleString()}</span>
@@ -1322,7 +1323,7 @@ export default function DashboardPage() {
                   {(data.branches as D[]).map((b: D) => (
                     <div key={b.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem', padding: '3px 0' }}>
                       {b.isCurrent && <i className="fas fa-circle" style={{ color: '#10b981', fontSize: '0.4rem' }} />}
-                      <code style={{ color: b.isCurrent ? '#6ee7b7' : '#93c5fd', flex: 1 }}>{b.name}</code>
+                      <code style={{ color: b.isCurrent ? '#6ee7b7' : '#cbe2fc', flex: 1 }}>{b.name}</code>
                       <span style={{ ...SUB, whiteSpace: 'nowrap' }}>{b.author}</span>
                       <span style={{
                         fontSize: '0.65rem', padding: '1px 6px', borderRadius: 3, whiteSpace: 'nowrap',
@@ -1351,7 +1352,7 @@ export default function DashboardPage() {
                   {(data.migrationStatus.migrations as D[]).map((m: D) => (
                     <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', padding: '2px 0' }}>
                       <i className={`fas fa-${m.applied ? 'check-circle' : 'clock'}`} style={{ color: m.applied ? '#10b981' : '#f59e0b', fontSize: '0.6rem' }} />
-                      <code style={{ color: m.applied ? '#94a3b8' : '#fca5a5', fontSize: '0.7rem' }}>{m.name}</code>
+                      <code style={{ color: m.applied ? '#9bb8d7' : '#fca5a5', fontSize: '0.7rem' }}>{m.name}</code>
                     </div>
                   ))}
                 </div>
@@ -1452,7 +1453,7 @@ export default function DashboardPage() {
             <div style={CARD}>
               <h2 style={H2}><Ico>fad fa-folder-open</Ico> LOC by Area</h2>
               <Donut label="lines" segments={[
-                { label: 'Frontend', value: data.locByArea.frontend, color: '#3b82f6' },
+                { label: 'Frontend', value: data.locByArea.frontend, color: '#0086ff' },
                 { label: 'Backend', value: data.locByArea.backend, color: '#10b981' },
                 { label: 'Widget', value: data.locByArea.widget, color: '#f59e0b' },
                 ...(data.locByArea.shell ? [{ label: 'Shell', value: data.locByArea.shell, color: '#e879f9' }] : []),
@@ -1462,7 +1463,7 @@ export default function DashboardPage() {
               <h2 style={H2}><Ico>fad fa-file-lines</Ico> File Types</h2>
               <Donut label="files" segments={[
                 { label: '.tsx', value: data.fileTypes.tsx, color: '#3178c6' },
-                { label: '.ts', value: data.fileTypes.ts, color: '#60a5fa' },
+                { label: '.ts', value: data.fileTypes.ts, color: '#42faff' },
                 { label: '.module.css', value: data.fileTypes.moduleCss, color: '#563d7c' },
                 { label: '.css', value: data.fileTypes.plainCss, color: '#a78bfa' },
                 { label: '.js', value: data.fileTypes.js, color: '#f7df1e' },
@@ -1510,13 +1511,13 @@ export default function DashboardPage() {
               <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3, minHeight: 0 }}>
                   {data.components.map((c: D) => (
                     <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 0', fontSize: '0.78rem', flexShrink: 0 }}>
-                      <code style={{ color: '#60a5fa', minWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={c.name}>{c.name}</code>
+                      <code style={{ color: '#42faff', minWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={c.name}>{c.name}</code>
                       <ProgressBar value={c.lines} max={data.components[0]?.lines || 1} />
                       <span style={{ ...SUB, minWidth: 48, textAlign: 'right' }}>{c.lines.toLocaleString()}</span>
                       <span className="db-badges" style={{ display: 'flex', gap: 3, minWidth: 70 }}>
                         {c.hasTest && <Badge color="#10b981">test</Badge>}
                         {c.hasStory && <Badge color="#f59e0b">story</Badge>}
-                        {c.hasCss && <Badge color="#8b5cf6">css</Badge>}
+                        {c.hasCss && <Badge color="#42faff">css</Badge>}
                       </span>
                     </div>
                   ))}
@@ -1528,7 +1529,7 @@ export default function DashboardPage() {
                   {data.hooks.map((h: D) => (
                     <div key={h.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem' }}>
                       <code title={h.name} style={{ color: '#c084fc', minWidth: 170, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.name}</code>
-                      <ProgressBar value={h.lines} max={data.hooks[0]?.lines || 1} color="#8b5cf6" />
+                      <ProgressBar value={h.lines} max={data.hooks[0]?.lines || 1} color="#42faff" />
                       <span style={{ ...SUB, minWidth: 40, textAlign: 'right' }}>{h.lines}</span>
                     </div>
                   ))}
@@ -1570,8 +1571,8 @@ export default function DashboardPage() {
               <div style={{ ...SCROLLBOX, maxHeight: 'none', flex: 1, minHeight: 0, overflowY: 'auto' }}>
                 {data.socketEvents.map((ev: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', padding: '2px 0' }}>
-                    <Badge color={ev.direction === 'emit' ? '#3b82f6' : '#10b981'}>{ev.direction}</Badge>
-                    <code style={{ color: ev.direction === 'emit' ? '#93c5fd' : '#6ee7b7', flex: 1 }}>{ev.event}</code>
+                    <Badge color={ev.direction === 'emit' ? '#0086ff' : '#10b981'}>{ev.direction}</Badge>
+                    <code style={{ color: ev.direction === 'emit' ? '#cbe2fc' : '#6ee7b7', flex: 1 }}>{ev.event}</code>
                   </div>
                 ))}
               </div>
@@ -1623,7 +1624,7 @@ export default function DashboardPage() {
           <Section title={`Contributors (${data.contributors.length})`} icon="fad fa-users" defaultOpen={true} id="sec-contributors">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {data.contributors.map((c: D, i: number) => {
-                const colors = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899'];
+                const colors = ['#0086ff', '#42faff', '#10b981', '#f59e0b', '#ec4899'];
                 return (
                   <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.85rem' }}>
                     <div style={{ width: 32, height: 32, borderRadius: '50%', background: colors[i % 5], display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: '#fff', flexShrink: 0 }}>
@@ -1662,14 +1663,14 @@ export default function DashboardPage() {
                       <span style={{ color: 'var(--text-secondary)' }}>{d.prod}p + {d.dev}d</span>
                     </div>
                     <div style={{ display: 'flex', gap: 2, height: 8, borderRadius: 4, overflow: 'hidden' }}>
-                      <div style={{ width: `${(d.prod / (d.prod + d.dev || 1)) * 100}%`, background: '#3b82f6' }} />
+                      <div style={{ width: `${(d.prod / (d.prod + d.dev || 1)) * 100}%`, background: '#0086ff' }} />
                       <div style={{ flex: 1, background: 'var(--overlay-medium)' }} />
                     </div>
                   </div>
                 ))}
               </div>
               <div style={{ marginTop: '0.75rem', display: 'flex', gap: '1rem', ...SUB }}>
-                <span><span style={{ color: '#3b82f6' }}>■</span> Prod</span>
+                <span><span style={{ color: '#0086ff' }}>■</span> Prod</span>
                 <span><span style={{ color: 'var(--text-secondary)', opacity: 0.5 }}>■</span> Dev</span>
               </div>
             </Section>
@@ -1713,10 +1714,10 @@ export default function DashboardPage() {
                 {data.codeChurn.map((f: D, i: number) => (
                   <div key={f.file} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem', padding: '2px 0' }}>
                     <span style={{ color: 'var(--text-secondary)', minWidth: 16, textAlign: 'right', fontSize: '0.65rem' }}>#{i + 1}</span>
-                    <code style={{ color: '#fb923c', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={f.file}>
+                    <code style={{ color: '#42faff', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={f.file}>
                       {f.file.replace(/^(frontend\/src|backend\/src|widget-src)\//, '')}
                     </code>
-                    <ProgressBar value={f.changes} max={data.codeChurn[0]?.changes || 1} color="#f97316" />
+                    <ProgressBar value={f.changes} max={data.codeChurn[0]?.changes || 1} color="#42faff" />
                     <span style={{ ...SUB, minWidth: 36, textAlign: 'right' }}>{f.changes}x</span>
                   </div>
                 ))}
@@ -1729,7 +1730,7 @@ export default function DashboardPage() {
               <div style={SCROLLBOX}>
                 {data.staleFiles.map((f: D) => (
                   <div key={f.file} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem', padding: '2px 0' }}>
-                    <code style={{ color: '#94a3b8', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={f.file}>
+                    <code style={{ color: '#9bb8d7', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={f.file}>
                       {f.file.replace(/^(frontend\/src|backend\/src|widget-src)\//, '')}
                     </code>
                     <span style={{ ...SUB, flexShrink: 0 }}>{fmtDate(f.lastModified)}</span>
@@ -1751,7 +1752,7 @@ export default function DashboardPage() {
               {data.codeOwnership.length === 0 ? <EmptyState message="No ownership data available" /> : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {data.codeOwnership.map((o: D, i: number) => {
-                  const colors = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#6366f1'];
+                  const colors = ['#0086ff', '#42faff', '#10b981', '#f59e0b', '#ec4899', '#6366f1'];
                   const total = data.codeOwnership.reduce((s: number, x: D) => s + x.net, 0) || 1;
                   return (
                     <div key={o.author}>
@@ -1801,8 +1802,8 @@ export default function DashboardPage() {
                         style={{ color: m.hasTest ? '#10b981' : '#ef4444', fontSize: '0.65rem', width: 12 }} />
                       <code style={{ color: m.hasTest ? '#6ee7b7' : '#fca5a5', flex: 1 }}>{m.name}</code>
                       <Badge color={
-                        m.category === 'route' ? '#3b82f6' :
-                        m.category === 'middleware' ? '#8b5cf6' :
+                        m.category === 'route' ? '#0086ff' :
+                        m.category === 'middleware' ? '#42faff' :
                         m.category === 'lib' ? '#06b6d4' :
                         m.category === 'service' ? '#f59e0b' :
                         '#ec4899'
@@ -1819,7 +1820,7 @@ export default function DashboardPage() {
                   <div style={{
                     width: `${data.frontendModules.length > 0 ? ((data.frontendTestedCount ?? 0) / data.frontendModules.length) * 100 : 0}%`,
                     height: '100%', borderRadius: 4,
-                    background: 'linear-gradient(to right, #3b82f6, #60a5fa)',
+                    background: 'linear-gradient(to right, #0086ff, #42faff)',
                     transition: 'width 0.5s',
                   }} />
                 </div>
@@ -1841,13 +1842,13 @@ export default function DashboardPage() {
                     <div key={`${m.category}-${m.name}`} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem', padding: '3px 0' }}>
                       <i className={`fas fa-${m.hasTest ? 'check-circle' : 'xmark-circle'}`}
                         style={{ color: m.hasTest ? '#10b981' : '#ef4444', fontSize: '0.65rem', width: 12 }} />
-                      <code style={{ color: m.hasTest ? '#93c5fd' : '#fca5a5', flex: 1 }}>{m.name}</code>
+                      <code style={{ color: m.hasTest ? '#cbe2fc' : '#fca5a5', flex: 1 }}>{m.name}</code>
                       <Badge color={
-                        m.category === 'component' ? '#3b82f6' :
-                        m.category === 'hook' ? '#8b5cf6' :
+                        m.category === 'component' ? '#0086ff' :
+                        m.category === 'hook' ? '#42faff' :
                         m.category === 'context' ? '#f59e0b' :
                         m.category === 'util' ? '#06b6d4' :
-                        m.category === 'widget' ? '#f97316' :
+                        m.category === 'widget' ? '#42faff' :
                         '#ec4899'
                       }>{m.category}</Badge>
                       <span style={SUB}>{m.lines}</span>
@@ -1871,13 +1872,13 @@ export default function DashboardPage() {
               ) : (<>
                 <div style={{ display: 'flex', gap: 8, marginBottom: '0.75rem', flexWrap: 'wrap', flexShrink: 0 }}>
                   {Object.entries(data.todos.reduce((acc: Record<string, number>, t: D) => { acc[t.type] = (acc[t.type] || 0) + 1; return acc; }, {})).map(([type, count]) => (
-                    <Badge key={type} color={TODO_COLORS[type] || '#94a3b8'}>{type}: {count as number}</Badge>
+                    <Badge key={type} color={TODO_COLORS[type] || '#9bb8d7'}>{type}: {count as number}</Badge>
                   ))}
                 </div>
                 <div style={{ ...SCROLLBOX, maxHeight: 'none', flex: 1, minHeight: 0, overflowY: 'auto' }}>
                   {data.todos.map((t: D, i: number) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: '0.75rem', padding: '3px 0', borderBottom: '1px solid var(--border)' }}>
-                      <Badge color={TODO_COLORS[t.type] || '#94a3b8'}>{t.type}</Badge>
+                      <Badge color={TODO_COLORS[t.type] || '#9bb8d7'}>{t.type}</Badge>
                       <span style={{ flex: 1, color: 'var(--text)' }}>{t.text}</span>
                       <code style={{ color: 'var(--text-secondary)', fontSize: '0.65rem', whiteSpace: 'nowrap' }}>{t.file.split('/').pop()}:{t.line}</code>
                     </div>
@@ -1887,7 +1888,7 @@ export default function DashboardPage() {
             </Section>
             <Section title="Test Distribution" icon="fad fa-flask">
               <Donut label="test files" segments={[
-                { label: 'Frontend', value: data.testBreakdown.frontend, color: '#3b82f6' },
+                { label: 'Frontend', value: data.testBreakdown.frontend, color: '#0086ff' },
                 { label: 'Backend', value: data.testBreakdown.backend, color: '#10b981' },
                 { label: 'Widget', value: data.testBreakdown.widget, color: '#f59e0b' },
               ]} size={100} />
@@ -1992,7 +1993,7 @@ export default function DashboardPage() {
                     : unitFilter === 'failed' ? combinedLive.liveResults.filter((t: D) => t.status === 'failed')
                     : combinedLive.liveResults.filter((t: D) => t.area === unitFilter);
                   const filteredLive = { ...combinedLive, liveResults: filteredResults, liveSummary: { completed: filteredResults.length, passed: filteredResults.filter((t: D) => t.status === 'passed').length, failed: filteredResults.filter((t: D) => t.status === 'failed').length } };
-                  return <LiveTestFeed live={filteredLive} color="#8b5cf6" />;
+                  return <LiveTestFeed live={filteredLive} color="#42faff" />;
                 })()}
 
                 {hasReport && (
@@ -2012,11 +2013,11 @@ export default function DashboardPage() {
                         <div style={SUB}>tests passed</div>
                       </div>
                       <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#3b82f6' }}>{suiteCount}</div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0086ff' }}>{suiteCount}</div>
                         <div style={SUB}>suites</div>
                       </div>
                       <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#8b5cf6' }}>{fmtMs(duration)}</div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#42faff' }}>{fmtMs(duration)}</div>
                         <div style={SUB}>duration</div>
                       </div>
                       {failed > 0 && (
@@ -2047,7 +2048,7 @@ export default function DashboardPage() {
                       <div style={{ display: 'flex', gap: '2rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
                         {feCov && (
                           <div>
-                            <div style={{ fontSize: '0.7rem', color: '#3b82f6', fontWeight: 600, marginBottom: 4 }}>FRONTEND COVERAGE</div>
+                            <div style={{ fontSize: '0.7rem', color: '#0086ff', fontWeight: 600, marginBottom: 4 }}>FRONTEND COVERAGE</div>
                             <div style={{ display: 'flex', gap: '1rem' }}>
                               {(['statements', 'branches', 'functions', 'lines'] as const).map(key => (
                                 <div key={key} style={{ textAlign: 'center' }}>
@@ -2169,7 +2170,7 @@ export default function DashboardPage() {
                   </button>
                 ) : (
                   <button onClick={() => startE2E()}
-                    style={{ background: 'rgba(168,85,247,0.1)', border: '1px solid rgba(168,85,247,0.3)', borderRadius: 6, padding: '3px 10px', cursor: 'pointer', fontSize: '0.75rem', color: '#a855f7' }}>
+                    style={{ background: 'rgba(168,85,247,0.1)', border: '1px solid rgba(168,85,247,0.3)', borderRadius: 6, padding: '3px 10px', cursor: 'pointer', fontSize: '0.75rem', color: '#00c8ff' }}>
                     <i className="fas fa-play" style={{ marginRight: 4 }} /> Run E2E
                   </button>
                 ))}
@@ -2208,11 +2209,11 @@ export default function DashboardPage() {
                     <div style={SUB}>tests passed</div>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#a855f7' }}>{e2eSummary.suites}</div>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#00c8ff' }}>{e2eSummary.suites}</div>
                     <div style={SUB}>suites</div>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#8b5cf6' }}>{fmtMs(e2eSummary.duration)}</div>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#42faff' }}>{fmtMs(e2eSummary.duration)}</div>
                     <div style={SUB}>test time</div>
                   </div>
                   {(e2eReport?.summary?.elapsed || e2eSummary.elapsed) && (
@@ -2250,8 +2251,8 @@ export default function DashboardPage() {
                     width: `${e2eSummary.total > 0 ? (e2eSummary.passed / e2eSummary.total) * 100 : 0}%`,
                     height: '100%', borderRadius: 4, transition: 'width 0.5s',
                     background: e2eSummary.failed === 0
-                      ? 'linear-gradient(to right, #a855f7, #c084fc)'
-                      : 'linear-gradient(to right, #a855f7, #f59e0b, #ef4444)',
+                      ? 'linear-gradient(to right, #00c8ff, #c084fc)'
+                      : 'linear-gradient(to right, #00c8ff, #f59e0b, #ef4444)',
                   }} />
                 </div>
 
@@ -2544,10 +2545,10 @@ export default function DashboardPage() {
   }, [autoRefresh, fetchData]);
 
   return (
-    <div style={{
+    <div className="glassTheme" style={{
       minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)',
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      paddingTop: 64,
+      paddingTop: 'var(--glass-header-height)',
     }}>
       <SiteNav />
 
@@ -2597,7 +2598,7 @@ export default function DashboardPage() {
             {autoRefresh ? '● Live' : '○ Paused'}
           </button>
           <button onClick={refreshData} style={{ background: 'var(--overlay-subtle)', border: '1px solid var(--border)', borderRadius: 6, padding: '3px 10px', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '0.75rem' }}>↻ Refresh</button>
-          {data && <span className="db-header-branch"><i className="fas fa-code-branch" /> {data.overview.currentBranch} <code style={{ color: '#60a5fa', marginLeft: 4 }}>{data.overview.latestHash}</code></span>}
+          {data && <span className="db-header-branch"><i className="fas fa-code-branch" /> {data.overview.currentBranch} <code style={{ color: '#42faff', marginLeft: 4 }}>{data.overview.latestHash}</code></span>}
         </div>
       </div>
 
@@ -2612,8 +2613,8 @@ export default function DashboardPage() {
 
             {/* ─ Testing ─ */}
             <TestStatCard label="Test Results — Frontend" icon="fad fa-flask" color="#10b981" panel="tests" onOpen={openPanel} report={feReport} running={feRunning} coverage={feReport?.coverage} />
-            <TestStatCard label="Test Results — Backend" icon="fad fa-vial" color="#3b82f6" panel="tests" onOpen={openPanel} report={beReport} running={beRunning} coverage={beReport?.coverage} />
-            <TestStatCard label="E2E Tests (Playwright)" icon="fad fa-browser" color="#a855f7" panel="e2e" onOpen={openPanel} report={e2eReport} running={e2eRunning} />
+            <TestStatCard label="Test Results — Backend" icon="fad fa-vial" color="#0086ff" panel="tests" onOpen={openPanel} report={beReport} running={beRunning} coverage={beReport?.coverage} />
+            <TestStatCard label="E2E Tests (Playwright)" icon="fad fa-browser" color="#00c8ff" panel="e2e" onOpen={openPanel} report={e2eReport} running={e2eRunning} />
 
             {/* ─ Code Health ─ */}
             <SummaryCard label="Code Health" value={`${data.health.avgFileSize} avg loc`} icon="fad fa-heartbeat" color="#f43f5e" panel="health" onOpen={openPanel}
@@ -2632,11 +2633,11 @@ export default function DashboardPage() {
             </SummaryCard>
 
             {/* ─ Git & Activity ─ */}
-            <SummaryCard label="Daily Commits" value={data.overview.totalCommits} icon="fad fa-chart-bar" color="#3b82f6" panel="activity" onOpen={openPanel}
+            <SummaryCard label="Daily Commits" value={data.overview.totalCommits} icon="fad fa-chart-bar" color="#0086ff" panel="activity" onOpen={openPanel}
               sub={`${data.health.commitsPerDay} commits/day average`}
               detail={`${data.commitStreaks.current} day streak · ${data.commitStreaks.longest} day best`}>
               {data.commitTypes?.length > 0 && <MiniBar segments={data.commitTypes.slice(0, 5).map((t: D) => ({
-                value: t.count, color: { feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#3b82f6', refactor: '#8b5cf6' }[t.type as string] || '#475569', label: t.type
+                value: t.count, color: { feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#0086ff', refactor: '#42faff' }[t.type as string] || '#31547b', label: t.type
               }))} />}
             </SummaryCard>
 
@@ -2644,7 +2645,7 @@ export default function DashboardPage() {
               sub={`Active since ${data.overview.firstCommitDate?.substring(0, 10)}`}
               detail={`${data.contributors.length} contributor${data.contributors.length !== 1 ? 's' : ''}`} />
 
-            <SummaryCard label="Language Breakdown" value={data.overview.totalLines} icon="fad fa-globe" color="#8b5cf6" panel="languages" onOpen={openPanel}
+            <SummaryCard label="Language Breakdown" value={data.overview.totalLines} icon="fad fa-globe" color="#42faff" panel="languages" onOpen={openPanel}
               sub={`~${Math.round(data.overview.totalLines / 1000)}k lines across ${data.overview.totalFiles} files`}>
               <MiniBar segments={[
                 { value: data.loc?.typescript || 0, color: '#3178c6', label: 'TypeScript' },
@@ -2662,7 +2663,7 @@ export default function DashboardPage() {
               sub={`${data.architecture.hooks} hooks · ${data.architecture.contexts} contexts`}
               detail={`${data.architecture.pages} pages · ${data.architecture.middleware} middleware`} />
 
-            <SummaryCard label="API Endpoints" value={data.endpoints?.length || 0} icon="fad fa-network-wired" color="#f97316" panel="endpoints" onOpen={openPanel}
+            <SummaryCard label="API Endpoints" value={data.endpoints?.length || 0} icon="fad fa-network-wired" color="#42faff" panel="endpoints" onOpen={openPanel}
               sub={`${data.architecture.apiRoutes} route files`} />
 
             <SummaryCard label="Socket Events" value={data.socketEvents?.length || 0} icon="fad fa-plug" color="#84cc16" panel="endpoints" onOpen={openPanel}
@@ -2674,7 +2675,7 @@ export default function DashboardPage() {
             <SummaryCard label="Git Branches" value={data.branchCount} icon="fad fa-code-branch" color="#0ea5e9" panel="database" onOpen={openPanel}
               sub={`${data.tagCount || 0} tags`} />
 
-            <SummaryCard label="Dependencies" value={data.dependencies.total} icon="fad fa-box-open" color="#a855f7" panel="files" onOpen={openPanel}
+            <SummaryCard label="Dependencies" value={data.dependencies.total} icon="fad fa-box-open" color="#00c8ff" panel="files" onOpen={openPanel}
               sub={`${data.dependencies.frontend.prod + data.dependencies.backend.prod} prod · ${data.dependencies.frontend.dev + data.dependencies.backend.dev} dev`} />
 
             <SummaryCard label="Largest Files" value={data.overview.totalFiles} icon="fad fa-ruler-vertical" color="#06b6d4" panel="files" onOpen={openPanel}
@@ -2687,7 +2688,7 @@ export default function DashboardPage() {
             <SummaryCard label="Contributors" value={data.contributors.length} icon="fad fa-users" color="#6366f1" panel="contributors" onOpen={openPanel}
               sub={data.contributors.slice(0, 3).map((c: D) => c.name?.split(' ')[0] || c.email).join(', ')} />
 
-            <SummaryCard label="TODOs & FIXMEs" value={data.todos?.length || 0} icon="fad fa-thumbtack" color="#fb923c" panel="todos" onOpen={openPanel}
+            <SummaryCard label="TODOs & FIXMEs" value={data.todos?.length || 0} icon="fad fa-thumbtack" color="#42faff" panel="todos" onOpen={openPanel}
               sub="Tracked items in codebase" />
 
             <SummaryCard label="Backend Test Coverage" value={`${data.backendTestedCount}/${data.backendModules?.length || 0}`} icon="fad fa-shield-check" color="#10b981" panel="coverage" onOpen={openPanel}
@@ -2719,10 +2720,10 @@ export default function DashboardPage() {
           <div id="sec-health-inline" style={{ ...CARD, marginBottom: '1.5rem' }}>
             <h2 style={H2}><Ico>fad fa-heartbeat</Ico> Code Health</h2>
             <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '1rem' }}>
-              <HealthGauge label="Avg File Size" value={data.health.avgFileSize} max={300} unit=" loc" color="#3b82f6" />
+              <HealthGauge label="Avg File Size" value={data.health.avgFileSize} max={300} unit=" loc" color="#0086ff" />
               <HealthGauge label="Backend Coverage" value={data.backendModules?.length ? +((data.backendTestedCount / data.backendModules.length) * 100).toFixed(0) : 0} max={100} unit="%" color="#10b981" />
               <HealthGauge label="Frontend Coverage" value={data.frontendModules?.length ? +(((data.frontendTestedCount ?? 0) / data.frontendModules.length) * 100).toFixed(0) : 0} max={100} unit="%" color="#f59e0b" />
-              <HealthGauge label="Commits/Day" value={data.health.commitsPerDay} max={10} unit="" color="#8b5cf6" />
+              <HealthGauge label="Commits/Day" value={data.health.commitsPerDay} max={10} unit="" color="#42faff" />
               <HealthGauge label="Largest File" value={data.health.largestFile?.lines || 0} max={1000} unit=" loc" color="#ec4899" />
             </div>
             {data.linesChanged && (
@@ -2736,7 +2737,7 @@ export default function DashboardPage() {
                   <div style={SUB}>deleted</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: data.linesChanged.net >= 0 ? '#3b82f6' : '#f59e0b' }}>{data.linesChanged.net >= 0 ? '+' : ''}{data.linesChanged.net.toLocaleString()}</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: data.linesChanged.net >= 0 ? '#0086ff' : '#f59e0b' }}>{data.linesChanged.net >= 0 ? '+' : ''}{data.linesChanged.net.toLocaleString()}</div>
                   <div style={SUB}>net</div>
                 </div>
               </div>
@@ -2756,7 +2757,7 @@ export default function DashboardPage() {
                   if (!a) return null;
                   const total = a.critical + a.high + a.moderate + a.low;
                   if (total === 0) return null;
-                  const statusColor = a.critical > 0 ? '#ef4444' : a.high > 0 ? '#f59e0b' : '#3b82f6';
+                  const statusColor = a.critical > 0 ? '#ef4444' : a.high > 0 ? '#f59e0b' : '#0086ff';
                   return (
                     <div key={area} style={{ marginBottom: '0.5rem', padding: '0.5rem', background: 'var(--overlay-subtle)', borderRadius: 6 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
@@ -2765,9 +2766,9 @@ export default function DashboardPage() {
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.7rem' }}>
                         {a.critical > 0 && <span style={{ color: '#ef4444' }}>Critical: {a.critical}</span>}
-                        {a.high > 0 && <span style={{ color: '#f97316' }}>High: {a.high}</span>}
+                        {a.high > 0 && <span style={{ color: '#42faff' }}>High: {a.high}</span>}
                         {a.moderate > 0 && <span style={{ color: '#f59e0b' }}>Moderate: {a.moderate}</span>}
-                        {a.low > 0 && <span style={{ color: '#3b82f6' }}>Low: {a.low}</span>}
+                        {a.low > 0 && <span style={{ color: '#0086ff' }}>Low: {a.low}</span>}
                       </div>
                     </div>
                   );
@@ -2816,19 +2817,19 @@ export default function DashboardPage() {
               <h2 style={H2}><Ico>fad fa-tags</Ico> Commit Types</h2>
               {(() => {
                 const total = data.commitTypes.reduce((s: number, t: D) => s + t.count, 0);
-                const typeColors: Record<string, string> = { feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#3b82f6', refactor: '#8b5cf6', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b' };
+                const typeColors: Record<string, string> = { feat: '#10b981', fix: '#ef4444', chore: '#6b7280', test: '#0086ff', refactor: '#42faff', docs: '#06b6d4', style: '#ec4899', perf: '#f59e0b' };
                 return (
                   <div>
                     <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', marginBottom: '0.75rem' }}>
                       {data.commitTypes.map((t: D) => (
-                        <div key={t.type} title={t.type + ': ' + t.count} style={{ width: (t.count / total) * 100 + '%', background: typeColors[t.type] || '#475569' }} />
+                        <div key={t.type} title={t.type + ': ' + t.count} style={{ width: (t.count / total) * 100 + '%', background: typeColors[t.type] || '#31547b' }} />
                       ))}
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
                       {data.commitTypes.map((t: D) => (
                         <div key={t.type} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.75rem' }}>
-                          <span style={{ width: 8, height: 8, borderRadius: 2, background: typeColors[t.type] || '#475569' }} />
-                          <span style={{ fontWeight: 600, color: typeColors[t.type] || '#94a3b8' }}>{t.type}</span>
+                          <span style={{ width: 8, height: 8, borderRadius: 2, background: typeColors[t.type] || '#31547b' }} />
+                          <span style={{ fontWeight: 600, color: typeColors[t.type] || '#9bb8d7' }}>{t.type}</span>
                           <span style={{ color: 'var(--text-secondary)' }}>{t.count}</span>
                         </div>
                       ))}
@@ -2848,7 +2849,7 @@ export default function DashboardPage() {
             <div style={CARD}>
               <h2 style={H2}><Ico>fad fa-folder-open</Ico> LOC by Area</h2>
               <Donut label="lines" segments={[
-                { label: 'Frontend', value: data.locByArea.frontend, color: '#3b82f6' },
+                { label: 'Frontend', value: data.locByArea.frontend, color: '#0086ff' },
                 { label: 'Backend', value: data.locByArea.backend, color: '#10b981' },
                 { label: 'Widget', value: data.locByArea.widget, color: '#f59e0b' },
               ]} />
@@ -2857,7 +2858,7 @@ export default function DashboardPage() {
               <h2 style={H2}><Ico>fad fa-file-lines</Ico> File Types</h2>
               <Donut label="files" segments={[
                 { label: '.tsx', value: data.fileTypes.tsx, color: '#3178c6' },
-                { label: '.ts', value: data.fileTypes.ts, color: '#60a5fa' },
+                { label: '.ts', value: data.fileTypes.ts, color: '#42faff' },
                 { label: '.css', value: (data.fileTypes.moduleCss || 0) + (data.fileTypes.plainCss || 0), color: '#563d7c' },
                 { label: '.js', value: data.fileTypes.js, color: '#f7df1e' },
               ]} size={110} />
@@ -2896,7 +2897,7 @@ export default function DashboardPage() {
               <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
                 {data.components.slice(0, 30).map((c: D) => (
                   <div key={c.name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 0', fontSize: '0.78rem' }}>
-                    <code style={{ color: '#60a5fa', minWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</code>
+                    <code style={{ color: '#42faff', minWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</code>
                     <ProgressBar value={c.lines} max={data.components[0]?.lines || 1} />
                     <span style={{ ...SUB, minWidth: 40, textAlign: 'right' }}>{c.lines}</span>
                     <span style={{ display: 'flex', gap: 3 }}>
@@ -2949,8 +2950,8 @@ export default function DashboardPage() {
               <div style={{ ...SCROLLBOX, maxHeight: 300 }}>
                 {data.socketEvents.map((ev: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', padding: '2px 0' }}>
-                    <Badge color={ev.direction === 'emit' ? '#3b82f6' : '#10b981'}>{ev.direction}</Badge>
-                    <code style={{ color: ev.direction === 'emit' ? '#93c5fd' : '#6ee7b7', flex: 1 }}>{ev.event}</code>
+                    <Badge color={ev.direction === 'emit' ? '#0086ff' : '#10b981'}>{ev.direction}</Badge>
+                    <code style={{ color: ev.direction === 'emit' ? '#cbe2fc' : '#6ee7b7', flex: 1 }}>{ev.event}</code>
                   </div>
                 ))}
               </div>
@@ -2964,7 +2965,7 @@ export default function DashboardPage() {
                 {(data.branches || []).map((b: D) => (
                   <div key={b.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.78rem', padding: '3px 0' }}>
                     {b.isCurrent && <i className="fas fa-circle" style={{ color: '#10b981', fontSize: '0.4rem' }} />}
-                    <code style={{ color: b.isCurrent ? '#6ee7b7' : '#93c5fd', flex: 1 }}>{b.name}</code>
+                    <code style={{ color: b.isCurrent ? '#6ee7b7' : '#cbe2fc', flex: 1 }}>{b.name}</code>
                     <span style={SUB}>{b.daysAgo === 0 ? 'today' : b.daysAgo + 'd ago'}</span>
                   </div>
                 ))}
@@ -2982,7 +2983,7 @@ export default function DashboardPage() {
                 {(data.migrationStatus?.migrations || []).slice(0, 10).map((m: D) => (
                   <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.72rem', padding: '2px 0' }}>
                     <i className={'fas fa-' + (m.applied ? 'check-circle' : 'clock')} style={{ color: m.applied ? '#10b981' : '#f59e0b', fontSize: '0.55rem' }} />
-                    <code style={{ color: m.applied ? '#94a3b8' : '#fca5a5' }}>{m.name}</code>
+                    <code style={{ color: m.applied ? '#9bb8d7' : '#fca5a5' }}>{m.name}</code>
                   </div>
                 ))}
               </div>
@@ -2994,7 +2995,7 @@ export default function DashboardPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               {data.contributors.map((c: D, i: number) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.4rem 0', borderBottom: i < data.contributors.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#60a5fa' }}>{i + 1}</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#42faff' }}>{i + 1}</span>
                   <span style={{ fontSize: '0.85rem', fontWeight: 600, flex: 1 }}>{c.name || c.email}</span>
                   <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#10b981' }}>{c.commits}</span>
                   <span style={SUB}>commits</span>
@@ -3012,7 +3013,7 @@ export default function DashboardPage() {
                     <div style={{ fontSize: '0.75rem', fontWeight: 600, textTransform: 'capitalize', marginBottom: 4 }}>{area}</div>
                     <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.7rem' }}>
                       <span><span style={{ color: '#10b981', fontWeight: 600 }}>{data.dependencies[area].prod}</span> prod</span>
-                      <span><span style={{ color: '#3b82f6', fontWeight: 600 }}>{data.dependencies[area].dev}</span> dev</span>
+                      <span><span style={{ color: '#0086ff', fontWeight: 600 }}>{data.dependencies[area].dev}</span> dev</span>
                     </div>
                   </div>
                 ))}
@@ -3023,7 +3024,7 @@ export default function DashboardPage() {
                 {(data.largestFiles || []).slice(0, 15).map((f: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', padding: '2px 0' }}>
                     <span style={{ fontWeight: 700, color: i < 3 ? '#f59e0b' : 'var(--text-secondary)', width: 20 }}>{i + 1}</span>
-                    <code style={{ color: '#93c5fd', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.path}</code>
+                    <code style={{ color: '#cbe2fc', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.path}</code>
                     <span style={{ fontWeight: 600, flexShrink: 0 }}>{f.lines}</span>
                   </div>
                 ))}
@@ -3046,7 +3047,7 @@ export default function DashboardPage() {
                 {(data.backendModules || []).slice(0, 20).map((m: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.72rem', padding: '2px 0' }}>
                     <i className={'fas fa-' + (m.tested ? 'check-circle' : 'circle')} style={{ color: m.tested ? '#10b981' : 'var(--text-secondary)', fontSize: '0.55rem' }} />
-                    <code style={{ color: m.tested ? '#94a3b8' : '#fca5a5', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</code>
+                    <code style={{ color: m.tested ? '#9bb8d7' : '#fca5a5', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</code>
                   </div>
                 ))}
               </div>
@@ -3064,7 +3065,7 @@ export default function DashboardPage() {
                 {(data.frontendModules || []).slice(0, 20).map((m: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.72rem', padding: '2px 0' }}>
                     <i className={'fas fa-' + (m.tested ? 'check-circle' : 'circle')} style={{ color: m.tested ? '#f59e0b' : 'var(--text-secondary)', fontSize: '0.55rem' }} />
-                    <code style={{ color: m.tested ? '#94a3b8' : '#fca5a5', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</code>
+                    <code style={{ color: m.tested ? '#9bb8d7' : '#fca5a5', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</code>
                   </div>
                 ))}
               </div>
@@ -3079,7 +3080,7 @@ export default function DashboardPage() {
               <div style={{ ...SCROLLBOX, maxHeight: 250 }}>
                 {data.todos.map((t: D, i: number) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', padding: '3px 0', borderBottom: i < data.todos.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                    <Badge color={TODO_COLORS[t.type] || '#94a3b8'}>{t.type}</Badge>
+                    <Badge color={TODO_COLORS[t.type] || '#9bb8d7'}>{t.type}</Badge>
                     <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.text}</span>
                     <code style={{ ...SUB, flexShrink: 0 }}>{t.file.split('/').pop()}:{t.line}</code>
                   </div>
@@ -3093,7 +3094,7 @@ export default function DashboardPage() {
             <div style={{ ...SCROLLBOX, maxHeight: 300 }}>
               {data.recentCommits.map((c: D, i: number) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.4rem 0', borderBottom: i < data.recentCommits.length - 1 ? '1px solid var(--border)' : 'none' }}>
-                  <code style={{ fontSize: '0.7rem', color: '#60a5fa', flexShrink: 0 }}>{c.hash}</code>
+                  <code style={{ fontSize: '0.7rem', color: '#42faff', flexShrink: 0 }}>{c.hash}</code>
                   <span title={c.message} style={{ fontSize: '0.82rem', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.message}</span>
                   <span style={{ fontSize: '0.7rem', color: '#34d399', flexShrink: 0 }}>+{(c.added || 0).toLocaleString()}</span>
                   <span style={{ fontSize: '0.7rem', color: '#f87171', flexShrink: 0 }}>-{(c.deleted || 0).toLocaleString()}</span>
@@ -3120,7 +3121,7 @@ export default function DashboardPage() {
               ].filter(e => e.value).map(e => (
                 <div key={e.label} style={{ fontSize: '0.8rem' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>{e.label} </span>
-                  <code style={{ color: '#60a5fa', fontWeight: 600 }}>{e.value}</code>
+                  <code style={{ color: '#42faff', fontWeight: 600 }}>{e.value}</code>
                 </div>
               ))}
             </div>
@@ -3132,13 +3133,13 @@ export default function DashboardPage() {
       {showPasswordPrompt && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20000 }}
           onClick={() => { setShowPasswordPrompt(false); setPendingAction(null); }}>
-          <div style={{ background: 'var(--bg, #1e293b)', border: '1px solid var(--border, #334155)', borderRadius: 12, padding: '1.5rem', width: 360, maxWidth: '90vw' }}
+          <div style={{ background: 'var(--bg, #0b213b)', border: '1px solid var(--border, #31547b)', borderRadius: 12, padding: '1.5rem', width: 360, maxWidth: '90vw' }}
             onClick={e => e.stopPropagation()}>
             <h3 style={{ margin: '0 0 0.5rem', fontSize: '1rem', fontWeight: 600 }}>
               <i className="fas fa-lock" style={{ marginRight: 8, color: '#f59e0b' }} />
               Test Runner Password
             </h3>
-            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: 'var(--text-secondary, #94a3b8)' }}>
+            <p style={{ margin: '0 0 1rem', fontSize: '0.85rem', color: 'var(--text-secondary, #9bb8d7)' }}>
               Enter the dashboard password to run tests on production.
             </p>
             {passwordError && (
@@ -3157,14 +3158,14 @@ export default function DashboardPage() {
               if (pendingAction) { const fn = pendingAction; setPendingAction(null); setTimeout(() => fn(pw), 0); }
             }}>
               <input name="pw" type="password" autoFocus placeholder="Password"
-                style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: 8, border: '1px solid var(--border, #334155)', background: 'var(--bg-secondary, #0f172a)', color: 'inherit', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
+                style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: 8, border: '1px solid var(--border, #31547b)', background: 'var(--bg-secondary, #020d21)', color: 'inherit', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
               <div style={{ display: 'flex', gap: 8, marginTop: '1rem', justifyContent: 'flex-end' }}>
                 <button type="button" onClick={() => { setShowPasswordPrompt(false); setPendingAction(null); }}
-                  style={{ padding: '0.5rem 1rem', borderRadius: 8, border: '1px solid var(--border, #334155)', background: 'transparent', color: 'var(--text-secondary, #94a3b8)', cursor: 'pointer', fontSize: '0.85rem' }}>
+                  style={{ padding: '0.5rem 1rem', borderRadius: 8, border: '1px solid var(--border, #31547b)', background: 'transparent', color: 'var(--text-secondary, #9bb8d7)', cursor: 'pointer', fontSize: '0.85rem' }}>
                   Cancel
                 </button>
                 <button type="submit"
-                  style={{ padding: '0.5rem 1rem', borderRadius: 8, border: 'none', background: '#3b82f6', color: '#fff', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}>
+                  style={{ padding: '0.5rem 1rem', borderRadius: 8, border: 'none', background: '#0086ff', color: '#fff', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}>
                   <i className="fas fa-unlock" style={{ marginRight: 6 }} />Unlock
                 </button>
               </div>
@@ -3172,6 +3173,7 @@ export default function DashboardPage() {
           </div>
         </div>
       )}
+      <SiteFooter />
     </div>
   );
 }

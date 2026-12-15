@@ -55,11 +55,11 @@ export default function TechnologyPage() {
             Built on <span className={s.accent}>proven technology</span>
           </h1>
           <p className={s.heroP}>
-            React, Node.js, PostgreSQL, Redis, AWS — the same stack trusted by
-            Slack, Netflix, and Uber. Any JavaScript developer can be productive on day one.
+            React, Node.js, PostgreSQL, and Redis on a VPS. The stack is familiar to
+            JavaScript developers and practical to run on your own infrastructure.
           </p>
           <div className={s.heroCtas}>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
               <i className="fab fa-github" aria-hidden="true" /> View on GitHub
             </a>
             <Link href="/features" className={s.btnSecondary}>
@@ -192,7 +192,7 @@ export default function TechnologyPage() {
 
           <div className={s.codeBlock} style={{ maxWidth: 600, margin: '2rem auto 0' }}>
             <div className={s.codeBlockLabel}>Terminal</div>
-            <pre><code>{`git clone https://github.com/neofuture/chatr.git
+            <pre><code>{`git clone https://github.com/Carl-Fearby/chatr-vps.git
 cd chatr
 cp .env.example .env
 bash dev.sh
@@ -271,9 +271,9 @@ socket.on("user:typing", ({ userId }) => {
           <div className={s.grid3}>
             {[
               { icon: 'fa-server', color: s.iconBlue, title: 'PM2 Cluster Mode', text: 'Backend runs in cluster mode across all CPU cores. Add instances behind a load balancer for horizontal scaling — no code changes.' },
-              { icon: 'fa-database', color: s.iconPurple, title: 'Managed PostgreSQL (RDS)', text: 'Automated backups, point-in-time recovery, read replicas for scaling reads. Prisma handles connection pooling.' },
-              { icon: 'fa-bolt', color: s.iconGreen, title: 'Redis Adapter (ElastiCache)', text: 'Socket.IO Redis adapter enables WebSocket events across multiple backend instances. Managed Redis with failover.' },
-              { icon: 'fa-cloud', color: s.iconOrange, title: 'S3 Media Storage', text: 'All uploaded files stored in S3 with server-side processing (Sharp for images). CDN-ready URLs, unlimited storage.' },
+              { icon: 'fa-database', color: s.iconPurple, title: 'PostgreSQL on the VPS', text: 'Prisma provides type-safe queries. PostgreSQL data stays on the server with scheduled backups.' },
+              { icon: 'fa-bolt', color: s.iconGreen, title: 'Redis on the VPS', text: 'Presence, rate limiting, and Socket.IO pub/sub use the local Redis service.' },
+              { icon: 'fa-hdd', color: s.iconOrange, title: 'Local Media Storage', text: 'Uploaded files live on the VPS filesystem. Sharp processes image variants before delivery.' },
               { icon: 'fa-shield-alt', color: s.iconRed, title: 'Nginx Reverse Proxy', text: 'SSL termination, WebSocket proxying, gzip compression, and static asset caching. Let\'s Encrypt auto-renewal.' },
               { icon: 'fa-sync-alt', color: s.iconSlate, title: 'Zero-Downtime Deploy', text: 'PM2 handles rolling restarts. Deploy new code while existing connections stay active. No maintenance windows.' },
             ].map(f => (
@@ -441,7 +441,7 @@ socket.on("user:typing", ({ userId }) => {
               </div>
             </div>
             <div className={s.card} style={{ textAlign: 'center' }}>
-              <div className={`${s.cardIcon} ${s.iconOrange}`} style={{ margin: '0 auto 1rem' }}><i className="fab fa-aws" aria-hidden="true" /></div>
+              <div className={`${s.cardIcon} ${s.iconOrange}`} style={{ margin: '0 auto 1rem' }}><i className="fas fa-server" aria-hidden="true" /></div>
               <div className={s.cardTitle}>Fasthosts VPS (Production)</div>
               <div className={s.cardText}>
                 <code style={{ fontSize: '0.82rem' }}>bash deploy.sh</code> — Deploys the app and marketing site to Ubuntu with PostgreSQL, Redis, Nginx,
@@ -519,7 +519,7 @@ scripts/              # Dev & deploy tools`}</code></pre>
             <Link href="/docs" className={s.btnPrimary}>
               <i className="fas fa-book" aria-hidden="true" /> Documentation
             </Link>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
               <i className="fab fa-github" aria-hidden="true" /> View on GitHub
             </a>
             <a href="/dashboard" target="_blank" rel="noopener noreferrer" className={s.btnSecondary}>

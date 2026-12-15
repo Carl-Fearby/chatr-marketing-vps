@@ -13,8 +13,8 @@
 }
 
 .theme-toggle:hover {
-  border-color: var(--blue-500);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  border-color: var(--glass-cyan, #42faff);
+  box-shadow: 0 0 20px rgba(66, 250, 255, 0.3);
 }
 
 .theme-toggle-track {
@@ -31,7 +31,7 @@
 }
 
 [data-theme='dark'] .theme-toggle-track {
-  background: var(--blue-600);
+  background: linear-gradient(110deg, #0086ff, #00c8ff);
 }
 
 .theme-toggle-thumb {
@@ -51,7 +51,7 @@
 
 [data-theme='light'] .theme-toggle-thumb {
   transform: translateX(20px);
-  color: var(--orange-500);
+  color: var(--glass-cyan, #0b6ea8);
 }
 
 .theme-toggle-label {

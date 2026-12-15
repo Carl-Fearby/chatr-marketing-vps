@@ -31,7 +31,7 @@ export default function FeaturesPage() {
             WhatsApp, Slack, and iMessage in a single platform.
           </p>
           <div className={s.heroCtas}>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
               <i className="fab fa-github" aria-hidden="true" /> View on GitHub
             </a>
             <Link href="/pricing" className={s.btnSecondary}>
@@ -310,7 +310,7 @@ export default function FeaturesPage() {
               Clone the repo and deploy on your own infrastructure.
             </p>
             <div className={s.heroCtas} style={{ marginTop: '1.25rem' }}>
-              <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+              <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
                 <i className="fab fa-github" aria-hidden="true" /> Get the Source
               </a>
               <Link href="/docs" className={s.btnSecondary}>
@@ -474,7 +474,7 @@ export default function FeaturesPage() {
             <div className={s.card}>
               <div className={`${s.cardIcon} ${s.iconBlue}`}><i className="fas fa-envelope" aria-hidden="true" /></div>
               <div className={s.cardTitle}>Email Verification</div>
-              <div className={s.cardText}>Transactional emails via Mailtrap with branded HTML templates for verification, password reset, and welcome flows.</div>
+              <div className={s.cardText}>Transactional emails sent through the local server mail transport, with branded templates for verification, password reset, and welcome flows.</div>
             </div>
             <div className={s.card}>
               <div className={`${s.cardIcon} ${s.iconPurple}`}><i className="fas fa-mobile-alt" aria-hidden="true" /></div>
@@ -667,7 +667,7 @@ export default function FeaturesPage() {
               <Link href="/widget" className={s.btnPrimary}>
                 <i className="fas fa-puzzle-piece" aria-hidden="true" /> Explore the Widget
               </Link>
-              <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+              <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
                 <i className="fab fa-github" aria-hidden="true" /> View on GitHub
               </a>
               <Link href="/product" className={s.btnSecondary}>

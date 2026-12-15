@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
 import SiteNav from '@/components/site/SiteNav';
+import SiteFooter from '@/components/site/SiteFooter';
 import { useBodyScroll } from '@/components/site/useBodyScroll';
 import s from './Product.module.css';
 
@@ -232,8 +233,10 @@ export default function ProductPage() {
           </p>
           <p className={s.heroTagline}>Product Overview &bull; Technical Architecture &bull; Commercial Case</p>
           <div className={s.heroImage}>
-            <Image src={`${SS}/01-landing-page.png`} alt="Chatr landing page" width={800} height={600}
-              style={{ width: '100%', height: 'auto' }} priority />
+            <div className={s.heroLogo}>
+              <Image src="/glass-template/assets/brand/chatr.png" alt="Chatr Glass brand" width={800} height={267}
+                style={{ width: '100%', height: 'auto' }} priority />
+            </div>
           </div>
           <div className={s.ctaRow}>
             <a href={process.env.NEXT_PUBLIC_APP_URL || 'https://app.chatr-app.online'} className={`${s.ctaLink} ${s.ctaPrimary}`}>
@@ -249,7 +252,7 @@ export default function ProductPage() {
         </div>
 
         <div className={s.statsBar}>
-          {[['50+', 'Features'], ['3,000+', 'Tests'], ['120,000+', 'Lines of Code'], ['30', 'Days']].map(([v, l]) => (
+          {[['50+', 'Features'], ['3,000+', 'Tests'], ['120,000+', 'Lines of Code']].map(([v, l]) => (
             <div key={l} className={s.statCard}>
               <div className={s.statValue}>{v}</div>
               <div className={s.statLabel}>{l}</div>
@@ -260,7 +263,7 @@ export default function ProductPage() {
         {/* ─── 1. Executive Summary ─────────────────────────── */}
         <Sec id="executive-summary">
           <H1>1. Executive Summary</H1>
-          <P bold>Chatr is a fully functional, production-deployed, real-time messaging platform that demonstrates the breadth of a funded engineering team — delivered by a single developer in 30 days. It is not a prototype or proof of concept. It is a working product with 50+ user-facing features, 3,000+ automated tests, and a deployment running on a Fasthosts VPS.</P>
+          <P bold>Chatr is a fully functional, production-deployed, real-time messaging platform built by one developer. It is not a prototype or proof of concept. It is a working product with 50+ user-facing features, 3,000+ automated tests, and a deployment running on a Fasthosts VPS.</P>
           <P>For a commercial audience, Chatr shows what a complete product looks like when messaging, AI, and customer support converge into a single platform. Its embeddable chat widget allows any business to add real-time customer support to their website with a single line of code — competing directly with tools like Intercom (£39–£99/seat/month) at zero recurring cost.</P>
           <P>For a technical audience, Chatr demonstrates mastery across frontend development (React 19, Next.js 16), backend engineering (Node.js, Express, Socket.IO), database design (PostgreSQL, Prisma), caching infrastructure (Redis), AI integration (OpenAI GPT-4o-mini), VPS deployment (Fasthosts), and automated testing (Jest, Playwright). Every layer is production-grade, documented, and covered by automated tests.</P>
           <Callout>This page serves as both a commercial presentation and a technical reference. Each section explains what a feature does, why it matters commercially, and how it is implemented technically.</Callout>
@@ -609,7 +612,7 @@ export default function ProductPage() {
           <P>Presence tracking, rate limiting, token blacklisting, and cross-instance pub/sub via Socket.IO Redis adapter.</P>
           <P bold>AI — OpenAI GPT-4o-mini.</P>
           <P>Chatbot (Luna) and automatic conversation summaries.</P>
-          <P bold>Storage — configurable S3-compatible object storage.</P>
+          <P bold>Storage — local media on the VPS.</P>
           <P>Media storage. Sharp generates multi-resolution image variants on upload.</P>
         </Sec>
 
@@ -647,19 +650,19 @@ export default function ProductPage() {
           <Bullets items={[
             { text: 'Frontend sends file via multipart POST.' },
             { text: 'Backend validates type and size (max 50 MB).' },
-            { text: 'Images: Sharp generates 200px thumbnail, 600px medium, and original. All uploaded to S3.' },
-            { text: 'Non-images: uploaded to S3 as-is.' },
-            { text: 'S3 URLs stored in message record and delivered to recipient.' },
+            { text: 'Images: Sharp generates thumbnail, medium, and original variants on the VPS.' },
+            { text: 'Non-images: stored on the VPS filesystem.' },
+            { text: 'Local media URLs stored in the message record and delivered to the recipient.' },
           ]} />
         </Sec>
 
         <Sec id="deployment">
           <H2>11.5 Deployment & Scaling</H2>
           <Bullets items={[
-            { prefix: 'EC2 —', text: 'Node.js backend in PM2 cluster mode across all CPU cores.' },
-            { prefix: 'RDS —', text: 'Managed PostgreSQL with automatic backups and encryption at rest.' },
-            { prefix: 'ElastiCache —', text: 'Managed Redis for presence, rate limiting, pub/sub, token blacklisting.' },
-            { prefix: 'S3 —', text: 'Media storage with server-side encryption and lifecycle policies.' },
+            { prefix: 'VPS —', text: 'Node.js backend and frontend managed by PM2.' },
+            { prefix: 'PostgreSQL —', text: 'Local database with scheduled backups.' },
+            { prefix: 'Redis —', text: 'Local service for presence, rate limiting, pub/sub, and token blacklisting.' },
+            { prefix: 'Media —', text: 'Uploads stored on the VPS filesystem.' },
             { prefix: 'Nginx —', text: 'Reverse proxy, TLS termination, WebSocket upgrade handling.' },
           ]} />
           <P>Runs locally with native PostgreSQL and Redis in a single command. Development and production environments use the same Node.js, database, cache, and reverse-proxy architecture.</P>
@@ -743,7 +746,6 @@ export default function ProductPage() {
               ['E2E browsers', 'Chrome + iPhone 14'],
               ['Deployment', 'Fasthosts VPS'],
               ['Offline support', 'IndexedDB + queue'],
-              ['Development time', '30 days'],
               ['Total commits', '243'],
             ].map(([l, v]) => <StatLine key={l} label={l} value={v} />)}
           </div>
@@ -766,12 +768,13 @@ export default function ProductPage() {
           <P>React 19, Next.js 16, Node.js, PostgreSQL, Redis, and Socket.IO — deployed on a Fasthosts VPS with Nginx and Let&rsquo;s Encrypt. Any JavaScript developer can be productive on day one.</P>
 
           <H2>It Scales Without Rewriting</H2>
-          <P>PM2 cluster mode, Socket.IO Redis adapter, managed PostgreSQL, S3. Scaling means adding servers, not rewriting architecture.</P>
+          <P>PM2, PostgreSQL, Redis, and local media storage run together on the VPS. The Socket.IO Redis adapter supports multiple backend instances if needed.</P>
 
           <H2>It Demonstrates Exceptional Engineering Range</H2>
-          <P bold>Frontend. Backend. Real-time WebSocket infrastructure. AI integration. Cloud deployment. Database design. Security. Accessibility. Three-tier testing. Developer tooling. Analytics dashboard. Email/SMS services. Embeddable widget. All designed, built, tested, documented, and deployed by a single developer in 30 days.</P>
+          <P bold>Frontend. Backend. Real-time WebSocket infrastructure. AI integration. Cloud deployment. Database design. Security. Accessibility. Three-tier testing. Developer tooling. Analytics dashboard. Email/SMS services. Embeddable widget. All designed, built, tested, documented, and deployed by one developer.</P>
         </Sec>
       </main>
+      <SiteFooter />
     </div>
   );
 }

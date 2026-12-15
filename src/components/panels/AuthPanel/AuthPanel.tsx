@@ -8,6 +8,7 @@ import { useToast } from '@/contexts/ToastContext';
 import { EmailVerificationContent } from '@/components/forms/EmailVerification/EmailVerification';
 import { ForgotPasswordContent } from '@/components/forms/ForgotPassword/ForgotPassword';
 import api, { getApiBase } from '@/lib/api';
+import { redirectToApp } from '@/lib/authHandoff';
 import styles from './AuthPanel.module.css';
 
 const API = getApiBase();
@@ -378,8 +379,11 @@ export default function AuthPanel({ isOpen, onClose, initialView }: AuthPanelPro
       setShowPassword(false);
       setVerificationMethod('email');
 
-      // Close panel — stay on current page, user can go to app via avatar menu
+      // Close panel and hand the session to the app
       onClose();
+      setTimeout(() => {
+        redirectToApp(data.token, data.user);
+      }, 500);
     } catch (err: any) {
       setError(err.message || 'Login failed');
       showToast(err.message || 'Login failed', 'error');
@@ -878,7 +882,7 @@ export default function AuthPanel({ isOpen, onClose, initialView }: AuthPanelPro
                           width: `${passwordStrength}%`,
                           backgroundColor:
                             passwordStrength <= 25 ? '#ef4444' :
-                            passwordStrength <= 50 ? '#f97316' :
+                            passwordStrength <= 50 ? '#f59e0b' :
                             passwordStrength <= 75 ? '#eab308' :
                             '#22c55e'
                         }}

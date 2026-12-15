@@ -102,7 +102,7 @@ export default function PricingPage() {
                 <li key={i}><i className={item.icon} aria-hidden="true" /> {item.text}</li>
               ))}
             </ul>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
               <i className="fab fa-github" aria-hidden="true" /> Get Started on GitHub
             </a>
           </div>
@@ -147,7 +147,7 @@ export default function PricingPage() {
                 <li><i className="fas fa-check" aria-hidden="true" /> GitHub Issues</li>
                 <li><i className="fas fa-check" aria-hidden="true" /> Community discussions</li>
               </ul>
-              <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnSecondary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
+              <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnSecondary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}>
                 <i className="fab fa-github" aria-hidden="true" /> Get Started
               </a>
             </div>
@@ -262,8 +262,8 @@ export default function PricingPage() {
         <div className={s.highlight}>
           <p>
             <strong>Infrastructure cost:</strong> A single VPS (from around £15/month) runs the entire
-            Chatr platform — backend, frontend, and widget. Add RDS and ElastiCache for managed databases
-            and you&rsquo;re still under £100/month total, regardless of team size.
+            Chatr platform — backend, frontend, widget, PostgreSQL, and Redis. Infrastructure usage and
+            server capacity determine the ongoing hosting cost.
           </p>
         </div>
       </div>
@@ -502,7 +502,7 @@ export default function PricingPage() {
             Clone the repo for free — or book expert support to get running fast.
           </p>
           <div className={s.heroCtas}>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
               <i className="fab fa-github" aria-hidden="true" /> View on GitHub
             </a>
             <Link href="/contact" className={s.btnPrimary}>

@@ -2,12 +2,60 @@
 
 .page {
   position: relative;
+  max-width: var(--marketing-max-width);
+  margin-inline: auto;
   padding-top: 64px;
   min-height: 100vh;
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow: hidden;
 }
+
+/* Internal marketing pages use the same design language as the Glass homepage. */
+.page {
+  --bg-primary: #020d21;
+  --bg-secondary: #061630;
+  --bg-tertiary: #102542;
+  --text-primary: #f8faff;
+  --text-secondary: #cbe2fc;
+  --text-tertiary: #9bb8d7;
+  --border-primary: #415570;
+  --color-blue-400: #42faff;
+  --color-blue-500: #0086ff;
+  background: #020d21;
+  color: #f8faff;
+  padding-top: 76px;
+  font-family: GlassInter, Inter, sans-serif;
+}
+.page :is(h1,h2) { font-family: GlassMont, Montserrat, sans-serif; letter-spacing: -.04em; }
+.heroSection { min-height: 640px; display: grid; place-items: center; background: #020d21; }
+.heroGradient { background: url('/glass-template/assets/media/wave.svg') right center / 64% auto no-repeat; opacity: .38; }
+.heroInner { max-width: 910px; }
+.heroTag, .sectionTag { display: inline-flex; align-items: center; gap: 12px; color: #d9f0ff; background: none; padding: 0; letter-spacing: .23em; font-size: .82rem; }
+.heroTag::before, .sectionTag::before { content: ''; width: 10px; height: 10px; flex: none; border-radius: 50%; background: #20fff4; box-shadow: 0 0 18px #00faff88; }
+.sectionTag { display: flex; }
+.sectionCenter .sectionTag, .sectionTag.sectionCenter { justify-content: center; }
+.heroH1 { font-size: clamp(3rem, 5.3vw, 5.5rem); line-height: 1.02; margin: 1.3rem 0; font-weight: 800; }
+.accent { background: linear-gradient(110deg,#21fff0,#00eee7 39%,#00beff 74%,#007fff); background-clip: text; -webkit-text-fill-color: transparent; }
+.heroP { color: #cbe2fc; font-size: 1.2rem; }
+.btnPrimary { background: linear-gradient(#0086ff,#0042f7); box-shadow: inset 0 1px #30c5ff; border-radius: 12px; padding: .85rem 1.5rem; }
+.btnPrimary:hover { background: linear-gradient(#009cff,#0055ff); box-shadow: 0 0 24px #008cff59; }
+.btnSecondary { background: #020d21ed; color: #f8faff; border: 1px solid #cbe2fc; border-radius: 12px; padding: .85rem 1.5rem; }
+.btnSecondary:hover { background: #0c2645; color: #fff; border-color: #42faff; }
+.section { max-width: 1200px; padding: 4.5rem 1.5rem; }
+.sectionAlt { background: #061630; }
+.sectionH2 { font-size: clamp(2rem, 3vw, 3rem); color: #f8faff; }
+.sectionP, .cardText, .techDesc, .pricingDesc, .valueText { color: #cbe2fc; }
+.card, .pricingCard, .techCard, .valueCard, .statBox, .metricBadge { background: linear-gradient(145deg,#102540,#08182f 75%); border: 1px solid #31547b; box-shadow: inset 0 1px #ffffff12, 0 10px 24px #0003; border-radius: 15px; }
+.card:hover, .pricingCard:hover, .valueCard:hover { border-color: #42faff; box-shadow: 0 0 24px #00aeff44; }
+.cardIcon { background: linear-gradient(140deg,#008bff,#0044ed); box-shadow: 0 0 20px #00aaff55; }
+.cardTitle, .pricingName, .techName, .valueTitle { color: #fff; }
+.statVal, .techLabel, .valueIcon, .metricBadge i { color: #42faff; }
+.pricingFeatured { border-color: #42faff; box-shadow: 0 0 24px #00aeff55; }
+.pricingBadge, .codeBlockLabel { background: linear-gradient(#0086ff,#0042f7); }
+.codeBlock { background: #091932; border-color: #31547b; }
+.highlight { background: #0b2440; border-color: #31547b; border-left-color: #21fff0; }
+.screenshotMobile, .screenshotWide { border-color: #31547b; box-shadow: 0 0 25px #00aaff44; }
 
 /* ── Hero patterns ────────────────────────────────── */
 .heroSection {
@@ -758,3 +806,58 @@
   .screenshotMobile { width: 160px; height: auto; }
   .contactGrid { grid-template-columns: 1fr; }
 }
+
+/* These sit last so the Glass treatment wins over the legacy section rules. */
+.page .heroTag, .page .sectionTag { color: #d9f0ff; background: none; letter-spacing: .22em; }
+.page .heroTag { display: inline-flex; align-items: center; gap: 12px; }
+.page .heroTag::before, .page .sectionTag::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #20fff4; box-shadow: 0 0 18px #00faffaa; }
+.page .heroH1 { font-size: clamp(2.8rem, 4.8vw, 4rem); font-weight: 800; }
+.page .accent { background: linear-gradient(110deg,#21fff0,#00eee7 39%,#00beff 74%,#007fff); background-clip: text; -webkit-text-fill-color: transparent; }
+.page .heroGradient {
+  background: radial-gradient(ellipse 28% 20% at 80% 82%, #66ffff55, transparent 70%);
+  opacity: .8;
+}
+.page .heroGradient::before,
+.page .heroGradient::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(840px, 82%);
+  aspect-ratio: 1180 / 705;
+  transform: translateY(-50%);
+  background: url('/glass-template/assets/media/wave.svg') center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 1%, rgba(0, 0, 0, .4) 18%, #000 42%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 1%, rgba(0, 0, 0, .4) 18%, #000 42%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.page .heroGradient::before {
+  filter: blur(22px) saturate(1.35);
+  opacity: .85;
+}
+.page .heroGradient::after {
+  opacity: 1;
+}
+.page .card, .page .pricingCard, .page .techCard, .page .valueCard, .page .statBox, .page .metricBadge { background: linear-gradient(145deg,#102540,#08182f 75%); border-color: #31547b; box-shadow: inset 0 1px #ffffff12, 0 10px 24px #0003; }
+.page .card:hover, .page .pricingCard:hover, .page .valueCard:hover { border-color: #42faff; box-shadow: 0 0 24px #00aeff44; }
+.page .cardIcon { background: linear-gradient(140deg,#008bff,#0044ed); box-shadow: 0 0 20px #00aaff55; }
+.page .iconBlue, .page .iconPurple, .page .iconOrange, .page .iconGreen, .page .iconRed, .page .iconSlate { background: linear-gradient(140deg,#008bff,#0044ed); }
+.page .btnPrimary { background: linear-gradient(#0086ff,#0042f7); box-shadow: inset 0 1px #30c5ff; }
+.page .btnSecondary { background: #020d21ed; color: #f8faff; border-color: #cbe2fc; }
+.page .btnSecondary:hover { border-color: #42faff; background: #0c2645; }
+.page { padding-top: var(--glass-header-height); }
+@media (max-width: 900px) {
+  .heroSection { padding: 3.5rem 1.5rem 3rem; }
+  .page .heroH1 { font-size: clamp(2.3rem, 8vw, 4rem); }
+}
+@media (max-width: 600px) {
+  .heroSection { padding: 3rem 1.25rem 2.5rem; }
+}
+@media (max-width: 360px) {
+  .heroSection { padding: 2.5rem 1rem 2rem; }
+  .page .heroH1 { font-size: clamp(2rem, 8vw, 4rem); }
+}
+
+/* Match the Glass homepage frame: same 1100px column on the same night background. */
+html body:has(.page) { background: #020d21; }

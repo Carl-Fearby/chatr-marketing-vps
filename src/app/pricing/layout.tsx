@@ -46,7 +46,7 @@ const faqJsonLd = {
     {
       '@type': 'Question',
       name: 'Can I deploy Chatr on my own servers?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Chatr runs on your own infrastructure — a VPS, AWS, DigitalOcean, or any server with Node.js, PostgreSQL, and Redis. You have full control of your data.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Chatr runs on your own VPS with Node.js, PostgreSQL, and Redis. You have full control of your data.' },
     },
     {
       '@type': 'Question',

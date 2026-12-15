@@ -6,6 +6,7 @@ import { usePanels } from '@/contexts/PanelContext';
 import { useToast } from '@/contexts/ToastContext';
 import styles from './LoginForm.module.css';
 import { getApiBase } from '@/lib/api';
+import { redirectToApp } from '@/lib/authHandoff';
 
 const API = getApiBase();
 
@@ -72,7 +73,7 @@ export function LoginFormContent() {
       showToast('Login successful!', 'success', 2000);
 
       setTimeout(() => {
-        window.location.href = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.chatr-app.online') + '/app';
+        redirectToApp(data.token, data.user);
       }, 500);
     } catch (err: any) {
       showToast(err.message || 'Login failed', 'error');

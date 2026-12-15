@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback, FormEvent, useRef, KeyboardEvent } fr
 import Image from 'next/image';
 import { useToast } from '@/contexts/ToastContext';
 import { getApiBase } from '@/lib/api';
+import { redirectToApp } from '@/lib/authHandoff';
 
 const API = getApiBase();
 
@@ -133,7 +134,7 @@ export function LoginVerificationContent({ userId, email, password }: LoginVerif
 
       // Redirect to app
       setTimeout(() => {
-        window.location.href = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.chatr-app.online') + '/app';
+        redirectToApp(data.token, data.user);
       }, 500);
     } catch (err: any) {
       showToast(err.message || 'Verification failed', 'error');

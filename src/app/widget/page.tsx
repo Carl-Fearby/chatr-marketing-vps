@@ -31,7 +31,7 @@ export default function WidgetPage() {
             required for visitors. Full ownership of your data.
           </p>
           <div className={s.heroCtas}>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
               <i className="fab fa-github" aria-hidden="true" /> View on GitHub
             </a>
             <a href={(process.env.NEXT_PUBLIC_APP_URL || "https://app.chatr-app.online") + "/widget-demo"} className={s.btnSecondary}>
@@ -140,8 +140,8 @@ export default function WidgetPage() {
   data-server="https://your-server.com"
   data-position="bottom-right"
   data-theme="dark"
-  data-primary-color="#3b82f6"
-  data-header-color="#1e293b"
+  data-primary-color="#0086ff"
+  data-header-color="#020d21"
   data-greeting="How can we help?"
   data-company="Your Company"
 ></script>
@@ -238,7 +238,7 @@ export default function WidgetPage() {
               <li><i className="fas fa-check" aria-hidden="true" /> White-label branding</li>
               <li><i className="fas fa-check" aria-hidden="true" /> Full data ownership</li>
             </ul>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.75rem' }}>
+            <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary} style={{ width: '100%', justifyContent: 'center', marginTop: '0.75rem' }}>
               <i className="fab fa-github" aria-hidden="true" /> Get Started on GitHub
             </a>
           </div>
@@ -544,7 +544,7 @@ window.ChatrWidget.setGreeting(
               <a href={(process.env.NEXT_PUBLIC_APP_URL || "https://app.chatr-app.online") + "/widget-demo"} className={s.btnPrimary}>
                 <i className="fas fa-play-circle" aria-hidden="true" /> Live Widget Demo
               </a>
-              <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
+              <a href="https://github.com/Carl-Fearby/chatr-vps" target="_blank" rel="noopener noreferrer" className={s.btnPrimary}>
                 <i className="fab fa-github" aria-hidden="true" /> View on GitHub
               </a>
               <Link href="/product" className={s.btnSecondary}>

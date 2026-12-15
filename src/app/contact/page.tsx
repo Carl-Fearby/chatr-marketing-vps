@@ -59,7 +59,7 @@ export default function ContactPage() {
           <p className={s.heroP}>
             Need expert support at £15/hour, interested in acquiring the platform, or want to discuss
             a partnership? We&rsquo;d love to hear from you. For community support, open an issue on{' '}
-            <a href="https://github.com/neofuture/chatr/issues" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-blue-400)' }}>GitHub</a>.
+            <a href="https://github.com/Carl-Fearby/chatr-vps/issues" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-blue-400)' }}>GitHub</a>.
           </p>
         </div>
       </section>

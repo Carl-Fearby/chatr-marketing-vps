@@ -8,6 +8,7 @@ import { usePanels } from '@/contexts/PanelContext';
 import { saveAuthToken } from '@/lib/authUtils';
 import styles from './EmailVerification.module.css';
 import { getApiBase } from '@/lib/api';
+import { redirectToApp } from '@/lib/authHandoff';
 
 const API = getApiBase();
 
@@ -226,7 +227,7 @@ export function EmailVerificationContent({ userId, email, verificationCode, veri
       // Close panels then redirect to app
       closeAllPanels();
       setTimeout(() => {
-        window.location.href = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.chatr-app.online') + '/app';
+        if (data.token && data.user) redirectToApp(data.token, data.user);
       }, 300);
     } catch (err: any) {
       showToast(err.message || 'Verification failed', 'error');

@@ -1,7 +1,7 @@
 /* ── Sidebar ── */
 .sidebar {
-  background: rgba(15, 23, 42, 0.95);
-  border-right: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(2, 13, 33, 0.95);
+  border-right: 1px solid rgba(0, 134, 255, 0.3);
 }
 
 [data-theme='light'] .sidebar {
@@ -12,8 +12,8 @@
 .sidebarSearch {
   width: 100%;
   padding: 0.75rem;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(8, 26, 52, 0.82);
+  border: 1px solid rgba(0, 134, 255, 0.3);
   border-radius: 0.5rem;
   color: var(--blue-100);
   font-size: 0.875rem;
@@ -32,7 +32,7 @@
 }
 
 .sidebarDivider {
-  border-top: 1px solid rgba(59, 130, 246, 0.2);
+  border-top: 1px solid rgba(0, 134, 255, 0.2);
 }
 
 [data-theme='light'] .sidebarDivider {
@@ -41,8 +41,8 @@
 
 /* ── Toggle sidebar button ── */
 .toggleBtn {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(6, 22, 48, 0.92);
+  border: 1px solid rgba(0, 134, 255, 0.3);
   color: var(--blue-300);
 }
 
@@ -59,13 +59,13 @@
 
 /* ── Quick links on home ── */
 .quickLinksBox {
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(0, 134, 255, 0.1);
+  border: 1px solid rgba(0, 134, 255, 0.3);
 }
 
 [data-theme='light'] .quickLinksBox {
-  background: rgba(59, 130, 246, 0.05);
-  border-color: rgba(59, 130, 246, 0.2);
+  background: rgba(0, 134, 255, 0.05);
+  border-color: rgba(0, 134, 255, 0.2);
 }
 
 /* Markdown Content Styles */
@@ -266,22 +266,22 @@
 .markdown-content :global(.mermaid-diagram .node) circle,
 .markdown-content :global(.mermaid-diagram .node) ellipse,
 .markdown-content :global(.mermaid-diagram .node) polygon {
-  fill: #1e3a5f !important;
-  stroke: #3b82f6 !important;
+  fill: #0e2a4f !important;
+  stroke: #0086ff !important;
   stroke-width: 2px !important;
 }
 
 /* Sequence diagram participant boxes: match inner + outer rects */
 .markdown-content :global(.mermaid-diagram) :global(.actor) {
-  fill: #1e3a5f !important;
-  stroke: #3b82f6 !important;
+  fill: #0e2a4f !important;
+  stroke: #0086ff !important;
   stroke-width: 2px !important;
 }
 
 /* Notes + edge labels: orange bg, dark orange border, black text */
 .markdown-content :global(.mermaid-diagram) :global(.note) rect {
-  fill: #f97316 !important;
-  stroke: #c2410c !important;
+  fill: #42faff !important;
+  stroke: #0086ff !important;
   stroke-width: 2px !important;
 }
 
@@ -291,19 +291,19 @@
 }
 
 .markdown-content :global(.mermaid-diagram) :global(.edgeLabel) span {
-  color: #e0f2fe !important;
+  color: #d9f0ff !important;
 }
 
 .markdown-content :global(.mermaid-diagram) :global(.edgeLabel) text {
-  fill: #e0f2fe !important;
+  fill: #d9f0ff !important;
 }
 
 /* Sequence diagram activation bars */
 .markdown-content :global(.mermaid-diagram) :global(.activation0),
 .markdown-content :global(.mermaid-diagram) :global(.activation1),
 .markdown-content :global(.mermaid-diagram) :global(.activation2) {
-  fill: #334155 !important;
-  stroke: #3b82f6 !important;
+  fill: #31547b !important;
+  stroke: #0086ff !important;
 }
 
 .markdown-content :global(.mermaid-diagram .edgePath .path) {
@@ -320,22 +320,22 @@
 [data-theme='light'] .markdown-content code {
   background: rgba(0, 0, 0, 0.06);
   border-color: rgba(0, 0, 0, 0.1);
-  color: #c2410c;
+  color: #0086ff;
 }
 
 [data-theme='light'] .markdown-content pre {
-  background: #1e293b;
+  background: #0b213b;
   border-color: rgba(0, 0, 0, 0.1);
 }
 
 [data-theme='light'] .markdown-content pre code {
-  color: #e2e8f0;
+  color: #cbe2fc;
   background: none;
   border: none;
 }
 
 [data-theme='light'] .markdown-content blockquote {
-  background: rgba(249, 115, 22, 0.04);
+  background: rgba(0, 190, 255, 0.04);
 }
 
 [data-theme='light'] .markdown-content table {
@@ -362,17 +362,17 @@
 
 /* ── Glossary term highlights ── */
 .glossary-term {
-  color: #f97316;
+  color: #42faff;
   text-decoration: underline;
   text-decoration-style: dotted;
-  text-decoration-color: rgba(249, 115, 22, 0.4);
+  text-decoration-color: rgba(0, 190, 255, 0.4);
   text-underline-offset: 2px;
   cursor: help;
   position: relative;
 }
 
 .glossary-term:hover {
-  text-decoration-color: #f97316;
+  text-decoration-color: #42faff;
 }
 
 .glossary-term .glossary-tooltip {
@@ -381,9 +381,9 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid rgba(249, 115, 22, 0.4);
+  background: #0b213b;
+  color: #cbe2fc;
+  border: 1px solid rgba(0, 190, 255, 0.4);
   border-radius: 0.5rem;
   padding: 0.6rem 0.8rem;
   font-size: 0.8rem;
@@ -406,7 +406,7 @@
   left: 50%;
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: #1e293b;
+  border-top-color: #0b213b;
 }
 
 .glossary-term:hover .glossary-tooltip {
@@ -415,8 +415,8 @@
 
 [data-theme='light'] .glossary-term .glossary-tooltip {
   background: #ffffff;
-  color: #334155;
-  border-color: rgba(249, 115, 22, 0.3);
+  color: #31547b;
+  border-color: rgba(0, 190, 255, 0.3);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 

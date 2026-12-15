@@ -19,8 +19,8 @@
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   margin-bottom: 0;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 25px var(--overlay-black-30);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(10px);
   border: 1px solid;
   cursor: pointer;
@@ -175,13 +175,13 @@
 }
 
 .toast-warning {
-  background: var(--overlay-orange-20) !important;
-  border-color: var(--overlay-orange-50);
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.4);
   backdrop-filter: blur(10px);
 }
 
 .toast-warning .toast-icon {
-  background: var(--overlay-orange-40);
+  background: rgba(245, 158, 11, 0.55);
   color: white;
 }
 

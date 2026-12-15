@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chatr — Open source messaging</title>
+    <meta
+      name="description"
+      content="Host your own messaging platform with voice notes, file sharing and built-in customer support."
+    />
+    <link rel="icon" href="assets/brand/pulse.svg" />
+    <script>if (new URLSearchParams(location.search).has('header')) document.documentElement.classList.add('header-only');</script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 .4a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 .4Z"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 20 20">
+          <path
+            d="M3 17 17 3M5 3h12v12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="top">
+        <a href="./index.html" class="brand" aria-label="Chatr home"
+          ><span class="glass lockup"
+            ><img src="assets/brand/chatr.png" alt="Chatr" /></span
+        ></a>
+        <nav id="links" aria-label="Main">
+          <details>
+            <summary>Product</summary>
+            <div>
+              <a href="/features">Features</a
+              ><a href="/product">Full overview</a
+              ><a href="/contact">Contact</a>
+            </div>
+          </details>
+          <a href="/widget">Widget</a>
+          <details>
+            <summary>Developers</summary>
+            <div>
+              <a href="/technology">Technology</a
+              ><a href="/docs">Documentation</a
+              ><a href="https://github.com/Carl-Fearby/chatr-vps">GitHub</a>
+            </div>
+          </details>
+          <a href="/pricing">Pricing</a
+          ><a href="/docs">Docs</a>
+        </nav>
+        <div class="tools">
+          <a
+            class="git"
+            href="https://github.com/Carl-Fearby/chatr-vps"
+            aria-label="Chatr on GitHub"
+            ><svg><use href="#github" /></svg
+          ></a>
+          <a class="btn" href="https://app.chatr-app.online/"
+            >Launch Chatr <svg><use href="#arrow" /></svg
+          ></a>
+          <div class="auth">
+            <button
+              id="auth-toggle"
+              class="avatar"
+              type="button"
+              aria-label="Account menu"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="auth-menu"
+            >
+              <svg
+                class="avatar-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+              </svg>
+              <span class="avatar-initials" id="auth-avatar-initials" hidden></span>
+            </button>
+            <div class="auth-menu" id="auth-menu" role="menu" hidden>
+              <div class="auth-profile" id="auth-profile" hidden>
+                <span class="auth-profile-badge" id="auth-profile-badge"></span>
+                <span class="auth-profile-text">
+                  <strong id="auth-profile-name"></strong>
+                  <small id="auth-profile-username"></small>
+                </span>
+              </div>
+              <button type="button" class="auth-item" role="menuitem" data-auth-action="login">
+                <span class="auth-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17l5-5-5-5" />
+                    <path d="M15 12H3" />
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  </svg>
+                </span>
+                <span>Login</span>
+              </button>
+              <button type="button" class="auth-item" role="menuitem" data-auth-action="register">
+                <span class="auth-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2" />
+                    <path d="M19 8v6M16 11h6" />
+                  </svg>
+                </span>
+                <span>Register</span>
+              </button>
+              <button type="button" class="auth-item" role="menuitem" data-auth-action="open-app" hidden>
+                <span class="auth-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 3h7v7" />
+                    <path d="M10 14L21 3" />
+                    <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+                  </svg>
+                </span>
+                <span>Open App</span>
+              </button>
+              <button type="button" class="auth-item auth-item-muted" role="menuitem" data-auth-action="logout" hidden>
+                <span class="auth-item-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <path d="M16 17l5-5-5-5" />
+                    <path d="M21 12H9" />
+                  </svg>
+                </span>
+                <span>Log out</span>
+              </button>
+            </div>
+          </div>
+          <button
+            id="toggle"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="copy">
+          <p class="label">Open source messaging</p>
+          <h1 id="headline">
+            Your chat.<br />Your server.<br /><span>Your rules.</span>
+          </h1>
+          <p class="intro">
+            Host your own messaging platform with voice notes, file sharing and
+            built-in customer support.
+          </p>
+          <div class="actions">
+            <button class="btn" id="demo">
+              Try live demo <svg><use href="#arrow" /></svg></button
+            ><a class="btn outline" href="https://github.com/Carl-Fearby/chatr-vps"
+              ><svg><use href="#github" /></svg> View on GitHub</a
+            >
+          </div>
+        </div>
+        <figure class="showcase" aria-label="Chatr on desktop and mobile">
+          <img class="wave" src="assets/media/wave.svg" alt="" />
+          <div class="desktop">
+            <div class="titlebar"><span></span></div>
+            <div class="rail" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16v13H9l-5 4zM8 10h8" />
+              </svg>
+              <svg viewBox="0 0 24 24">
+                <circle cx="10" cy="7" r="4" />
+                <path
+                  d="M2 21v-3a8 5 0 0 1 16 0v3M16 3q9 4 1 8M18 14q5 0 4 6"
+                />
+              </svg>
+              <svg viewBox="0 0 24 24"><path d="M2 5h8l3 3h9v12H2z" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z" /></svg>
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M7 4l5 1 4-2 5 6-2 4 1 4-6 4-4-2-5 1-3-7 3-3z" />
+              </svg>
+            </div>
+            <div class="contacts">
+              <strong>Conversations</strong>
+              <p class="field">⌕　 Search conversations…</p>
+              <ul>
+                <li data-id="DT">
+                  <b>Design team</b>Mia: Just finished the hero 👀
+                </li>
+                <li data-id="PR"><b>Product</b>Release looks good! 👍</li>
+                <li data-id="EN"><b>Engineering</b>PR merged ✅</li>
+                <li data-id="CS">
+                  <b>Customer support</b>Can you help with this?
+                </li>
+                <li data-id="AC"><b>Alex Chen</b>Sounds good!</li>
+                <li data-id="PS"><b>Priya Shah</b>Let’s sync tomorrow.</li>
+              </ul>
+            </div>
+            <div class="conversation">
+              <div class="person" data-id="DT"><b>Design team</b>7 members</div>
+              <ol>
+                <li data-id="EP">
+                  <b>Ethan Park</b> <small>10:24 AM</small>
+                  <p>How’s the new homepage looking?</p>
+                </li>
+                <li data-id="MR">
+                  <b>Mia Rodriguez</b> <small>10:27 AM</small>
+                  <p>Just finished the hero 👀</p>
+                  <img
+                    src="assets/media/mountain.png"
+                    alt="A purple sunset reflected in a mountain lake"
+                  />
+                  <span>❤️ 12</span> <span>🎉 4</span>
+                </li>
+                <li data-id="EP">
+                  <b>Ethan Park</b> <small>10:30 AM</small>
+                  <p>This is perfect — let’s ship it! 🚀</p>
+                </li>
+              </ol>
+              <p class="field">＋　 Message Design team… <strong>➤</strong></p>
+            </div>
+          </div>
+          <div class="phone">
+            <div class="screen">
+              <div class="status">10:30 <span></span> ▴ ▰</div>
+              <div class="person" data-id="MR">
+                <b>Mia Rodriguez</b><small>● Online</small>
+              </div>
+              <p>How’s the new homepage looking?</p>
+              <small>10:24 AM</small>
+              <p class="sent">Just finished the hero 👀</p>
+              <small>10:27 AM</small>
+              <p class="voice">
+                ▶
+                <svg viewBox="0 0 98 26" aria-hidden="true">
+                  <path
+                    stroke="#05ffff"
+                    stroke-width="2.3"
+                    stroke-linecap="round"
+                    d="M2 12v2m5-5v8m5-11v15m5-10v4m5-12v20m5-14v9m5-12v13m5-7v2m5-10v18m5-13v8m5-11v15m5-19v22m5-14v6m5-13v20m5-16v12m5-10v8m5-12v16m5-11v6m5-5v4"
+                  /></svg
+                >0:24
+              </p>
+              <small>10:28 AM</small>
+              <p>This is perfect — let’s ship it! 🚀</p>
+              <small>10:30 AM</small>
+              <p class="field">＋　 Message Mia…</p>
+            </div>
+          </div>
+        </figure>
+      </section>
+      <section class="benefits" aria-label="Features">
+        <article class="benefit">
+          <span class="glass server"
+            ><img src="assets/icons/server.png" alt=""
+          /></span>
+          <div>
+            <h2>Self-hosted</h2>
+            <p>
+              Run Chatr on your own infrastructure for full control, privacy and
+              ownership.
+            </p>
+          </div>
+        </article>
+        <article class="benefit">
+          <span class="glass messages"
+            ><img src="assets/icons/messages.png" alt=""
+          /></span>
+          <div>
+            <h2>Real-time messaging</h2>
+            <p>
+              Fast, reliable chat with voice notes, file sharing and rich media.
+            </p>
+          </div>
+        </article>
+        <article class="benefit">
+          <span class="glass code"
+            ><img src="assets/icons/code.png" alt=""
+          /></span>
+          <div>
+            <h2>Embeddable widget</h2>
+            <p>Add a fully featured chat widget to your product in minutes.</p>
+          </div>
+        </article>
+      </section>
+      <section class="glass-section stats-band" aria-label="Chatr at a glance">
+        <div><strong>100%</strong><span>OPEN SOURCE</span></div>
+        <div><strong>50+</strong><span>FEATURES</span></div>
+        <div><strong>3,000+</strong><span>AUTOMATED TESTS</span></div>
+        <div><strong>120,000+</strong><span>LINES OF CODE</span></div>
+      </section>
+
+      <section class="glass-section feature-story" aria-labelledby="why-chatr">
+        <p class="label">Why Chatr</p>
+        <h2 id="why-chatr">Everything you need, nothing you don't.</h2>
+        <p class="section-intro">Seven message types, real-time indicators, group management, an AI chatbot, and an embeddable support widget — all in one platform.</p>
+        <div class="story-grid six">
+          <article><span class="story-icon">✦</span><h3>Rich Messaging</h3><p>Text, voice notes, images, video, files, code blocks, link previews, reactions, replies, edits, and unsend.</p></article>
+          <article><span class="story-icon">◌</span><h3>Real-Time Everything</h3><p>Typing indicators, ghost typing, presence dots, read receipts, and recording indicators — all within 200ms.</p></article>
+          <article><span class="story-icon">◎</span><h3>Groups &amp; Roles</h3><p>Create groups with Owner, Admin, and Member roles. Invite by search and manage permissions.</p></article>
+          <article><span class="story-icon">◈</span><h3>AI Assistant</h3><p>Luna, powered by GPT-4o-mini, appears as a regular contact with history and zero learning curve.</p></article>
+          <article><span class="story-icon">⌁</span><h3>Support Widget</h3><p>One line of JavaScript adds live chat to any website. White-label it and replace Intercom at £0 per seat.</p></article>
+          <article><span class="story-icon">◇</span><h3>Enterprise Security</h3><p>JWT, 2FA, SMS verification, per-field privacy controls, Redis rate limiting, and server-side enforcement.</p></article>
+        </div>
+      </section>
+
+      <section class="glass-section split-story" aria-labelledby="quick-start">
+        <div>
+          <p class="label">Quick start</p>
+          <h2 id="quick-start">Running in under 60 seconds.</h2>
+          <p class="section-intro">Three commands. Native PostgreSQL and Redis handle the data services, and the development script handles the rest.</p>
+          <ol class="steps"><li><b>Clone</b><code>git clone github.com/Carl-Fearby/chatr-vps</code></li><li><b>Configure</b><code>cp .env.example .env</code></li><li><b>Launch</b><code>bash dev.sh</code></li></ol>
+        </div>
+        <div class="glass-note"><b>What dev.sh does</b><p>Checks PostgreSQL and Redis, runs database migrations, launches the frontend, backend, widget, CSS watcher, and cache invalidator — all with hot reload.</p><span>One command replaces 15 minutes of manual setup.</span></div>
+      </section>
+
+      <section class="glass-section split-story reverse" aria-labelledby="luna">
+        <div>
+          <p class="label">Artificial intelligence</p>
+          <h2 id="luna">Meet Luna — your AI assistant.</h2>
+          <p class="section-intro">Luna is a GPT-4o-mini chatbot that appears as a regular contact. Message her like anyone else.</p>
+          <ul class="check-list"><li>Streaming token-by-token responses</li><li>Typing indicators while thinking</li><li>Full conversation history and context</li><li>AI-generated conversation summaries</li><li>Code help, brainstorming, and Q&amp;A</li><li>Swap the model through an environment variable</li></ul>
+        </div>
+        <img class="story-image" src="../screenshots/20-luna-chat.png" alt="Luna AI chatbot in a Chatr conversation" loading="lazy" />
+      </section>
+
+      <section class="glass-section" aria-labelledby="use-cases">
+        <p class="label">Use cases</p>
+        <h2 id="use-cases">Who is Chatr for?</h2>
+        <p class="section-intro">Whether you’re a startup, agency, or enterprise — Chatr gives you a complete messaging platform you own, customise, and deploy on your terms.</p>
+        <div class="story-grid six use-cases"><article><h3>SaaS Companies</h3><p>Embed support chat in your product. Replace Intercom at £0 per seat and own every line of code.</p></article><article><h3>Internal Teams</h3><p>Deploy a private messaging platform behind your firewall with full control over data residency and access.</p></article><article><h3>Startups &amp; MVPs</h3><p>Skip six months of development. Launch with 50+ features on day one and focus on what makes you unique.</p></article><article><h3>Agencies &amp; Freelancers</h3><p>Offer live chat as a white-label service with custom branding and domains for every client.</p></article><article><h3>Education &amp; Learning</h3><p>A complete full-stack reference implementation using TypeScript, React, PostgreSQL, Redis, WebSockets, and AI.</p></article><article><h3>Acquirers &amp; Investors</h3><p>A tested, documented, deployed product with 120,000+ lines of code and 3,000+ tests.</p></article></div>
+      </section>
+
+      <section class="glass-section split-story widget-story" aria-labelledby="widget-home">
+        <div><p class="label">One line of code</p><h2 id="widget-home">Add live chat in 30 seconds.</h2><p class="section-intro">Paste a single script tag into any website. Visitors type a message; agents reply from the Chatr dashboard. No sign-up, no email capture — zero friction.</p><ul class="check-list"><li>Works on any website</li><li>No visitor sign-up needed</li><li>White-label branding</li><li>Voice, files, and link previews</li><li>24-hour persistent sessions</li><li>Replaces Intercom at £0 per seat</li></ul><a class="btn" href="/widget">Explore the widget</a></div>
+        <div class="code-card"><span>HTML</span><pre>&lt;script
+  src="https://your-server.com/widget/chatr.js"
+  data-title="Support Chat"
+  data-greeting="How can we help?"&gt;
+&lt;/script&gt;</pre></div>
+      </section>
+
+      <section class="glass-section visual-story" aria-labelledby="full-experience">
+        <p class="label">The full experience</p><h2 id="full-experience">Every screen, polished.</h2><p class="section-intro">Registration, conversations, groups, friends, profiles, settings, emoji picker, reactions, replies, code blocks, and more — every screen is designed and tested.</p>
+        <div class="image-strip image-strip--contact"><figure><img src="../screenshots/full-experience-contact-sheet.png" alt="Chatr product screens showing login, conversations, friends, groups, profile, rich messages, emoji picker, and support widget" loading="lazy" /><figcaption>One connected product — from sign-in to real-time conversation and support</figcaption></figure></div>
+      </section>
+
+      <section class="glass-section architecture-story" aria-labelledby="architecture">
+        <p class="label">Production ready &amp; open source</p><h2 id="architecture">Built on a stack trusted by Slack, Shopify, and Netflix.</h2>
+        <div class="stack-grid"><div><b>FRONTEND</b><span>Next.js 16 + React 19</span><small>TypeScript strict mode, Framer Motion, Socket.IO</small></div><div><b>BACKEND</b><span>Node.js + Express</span><small>88 REST endpoints, 85+ WebSocket events</small></div><div><b>DATABASE</b><span>PostgreSQL 16</span><small>Prisma ORM, 9 models, automatic migrations</small></div><div><b>CACHING</b><span>Redis 7</span><small>Presence, rate limiting, pub/sub, token blacklisting</small></div><div><b>AI</b><span>OpenAI GPT-4o-mini</span><small>Chatbot Luna and conversation summaries</small></div><div><b>HOSTING</b><span>Fasthosts VPS</span><small>Ubuntu, PostgreSQL, Redis, Nginx, Let’s Encrypt</small></div></div>
+      </section>
+
+      <section class="glass-section dashboard-story split-story" aria-labelledby="dashboard">
+        <div><p class="label">Developer intelligence</p><h2 id="dashboard">Real-time analytics dashboard.</h2><p class="section-intro">17+ live metrics, code health gauges, commit intelligence, security audit, and an embedded test runner.</p><a class="btn outline" href="/dashboard">View the dashboard</a></div><img class="story-image" src="../screenshots/10-dashboard-top.png" alt="Chatr developer dashboard" loading="lazy" />
+      </section>
+
+      <section class="glass-section comparison-story" aria-labelledby="comparison"><p class="label">Head to head</p><h2 id="comparison">How Chatr stacks up.</h2><p class="section-intro">Feature-for-feature comparison with the biggest names in messaging and live chat.</p><div class="comparison-wrap"><table><caption class="sr-only">Feature comparison between Chatr, Intercom, Zendesk, and Drift</caption><thead><tr><th>Feature</th><th>Chatr</th><th>Intercom</th><th>Zendesk</th><th>Drift</th></tr></thead><tbody>
+        <tr><td>Real-time messaging</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td></tr>
+        <tr><td>Voice messages</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Video sharing</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>File sharing (50 MB)</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td></tr>
+        <tr><td>Code blocks with syntax highlighting</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Link previews (Open Graph)</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Typing indicators</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td></tr>
+        <tr><td>Ghost typing (live keystrokes)</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Read receipts (3-state)</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag partial">Partial</td><td class="rag no">✕</td></tr>
+        <tr><td>AI chatbot (GPT-4o-mini)</td><td class="rag yes">✓</td><td class="rag partial">Paid</td><td class="rag partial">Paid</td><td class="rag partial">Paid</td></tr>
+        <tr><td>Conversation summaries (AI)</td><td class="rag yes">✓</td><td class="rag partial">Paid</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Group chats with roles</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Friend system &amp; blocking</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Embeddable support widget</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td></tr>
+        <tr><td>White-label widget branding</td><td class="rag yes">✓</td><td class="rag partial">Paid</td><td class="rag partial">Partial</td><td class="rag partial">Partial</td></tr>
+        <tr><td>TOTP 2FA</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag yes">✓</td><td class="rag no">✕</td></tr>
+        <tr><td>SMS verification</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Per-field privacy controls</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Dark &amp; light themes</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag partial">Partial</td><td class="rag no">✕</td></tr>
+        <tr><td>Offline message queue</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Self-hosted / on-premise</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>Full source code access</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>No per-seat pricing</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+        <tr><td>MIT license</td><td class="rag yes">✓</td><td class="rag no">✕</td><td class="rag no">✕</td><td class="rag no">✕</td></tr>
+      </tbody></table></div></section>
+
+      <section class="glass-section platform-story" aria-labelledby="platform"><p class="label">Complete Platform</p><h2 id="platform">50+ features. All included. Day one.</h2><p class="section-intro">No feature gating, no premium tiers, no “contact sales”. Every feature ships with the repo.</p><div class="feature-cloud"><span>Text messaging</span><span>Voice messages with waveforms</span><span>Image sharing with lightbox</span><span>Video sharing with player</span><span>File attachments (50 MB)</span><span>Code blocks (40+ languages)</span><span>Link previews (Open Graph)</span><span>Emoji reactions</span><span>Message replies (quoted)</span><span>Edit messages</span><span>Unsend / delete for everyone</span><span>Full emoji picker with search</span><span>Typing indicators</span><span>Ghost typing (live keystrokes)</span><span>Online presence dots</span><span>Read receipts (3-state)</span><span>Recording indicator</span><span>AI conversation summaries</span><span>Group chats</span><span>Group roles (Owner/Admin/Member)</span><span>Group invitations</span><span>Group avatars &amp; covers</span><span>Friend requests &amp; search</span><span>User blocking</span><span>AI chatbot (Luna / GPT-4o-mini)</span><span>Streaming AI responses</span><span>Embeddable support widget</span><span>Widget palette designer</span><span>Guest sessions (24h TTL)</span><span>White-label branding</span><span>Dark theme (deep navy)</span><span>Light theme</span><span>One-tap theme toggle</span><span>Email verification</span><span>SMS verification</span><span>TOTP two-factor auth</span><span>Password recovery flow</span><span>JWT + refresh token auth</span><span>Token blacklisting</span><span>Redis rate limiting</span><span>Per-field privacy controls</span><span>Profile system (avatar, bio, cover)</span><span>Notification preferences</span><span>Date separators &amp; grouping</span><span>Offline message queue</span><span>IndexedDB cache</span><span>Responsive mobile-first UI</span><span>Real-time dashboard</span><span>Code health gauges</span><span>Security audit panel</span><span>Embedded test runner</span><span>Commit intelligence</span><span>Swagger API docs</span></div></section>
+
+      <section class="glass-section value-story" aria-labelledby="value"><p class="label">Commercial opportunity</p><h2 id="value">What would this cost to build?</h2><p class="section-intro">A messaging platform of this scope — real-time, AI-integrated, fully tested, and deployed — would typically require a funded team and 6–12 months of development.</p><div class="value-grid"><div><strong>£150k+</strong><span>Build cost</span><small>Estimated agency or team cost to build equivalent features.</small></div><div><strong>£4,700</strong><span>Annual savings</span><small>Compared with Intercom for a 10-person team at £39 per seat per month.</small></div><div><strong>£0</strong><span>Recurring cost</span><small>MIT-licensed. No per-seat fees, usage caps, or vendor lock-in.</small></div></div></section>
+
+      <section class="glass-section final-story" aria-labelledby="ready"><p class="label">Built by one developer</p><h2 id="ready">Ready to get started?</h2><p class="section-intro">50+ features, 3,000+ tests, MIT-licensed. Clone the repo and deploy for free — or get expert help from £15 per hour.</p><div class="actions"><a class="btn" href="https://github.com/Carl-Fearby/chatr-vps">Get the source</a><a class="btn outline" href="/pricing">Support plans</a><a class="btn outline" href="/contact">Discuss your project</a></div></section>
+    </main>
+    <dialog aria-labelledby="title">
+      <button aria-label="Close" id="close">×</button>
+      <h2 id="title">Design team</h2>
+      <p>Local demo · Messages stay in this tab</p>
+      <div class="thread" aria-live="polite">
+        <p>How’s the new homepage looking?</p>
+      </div>
+      <form>
+        <input
+          required
+          maxlength="500"
+          aria-label="Message"
+          placeholder="Message Design team…"
+        /><button class="btn">Send</button>
+      </form>
+    </dialog>
+    <script src="main.js"></script>
+  </body>
+</html>

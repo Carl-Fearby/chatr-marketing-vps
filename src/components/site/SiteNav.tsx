@@ -1,282 +1,145 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
-import AuthPanel from '@/components/panels/AuthPanel/AuthPanel';
-import BackgroundBlobs from '@/components/BackgroundBlobs/BackgroundBlobs';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import s from './SiteNav.module.css';
-import { getApiBase } from '@/lib/api';
-import { resolveAssetUrl } from '@/lib/imageUrl';
+import AuthPanel from '@/components/panels/AuthPanel/AuthPanel';
+import { clearAuth, getAuthToken, getStoredUser, type StoredUser } from '@/lib/auth';
+import { getAppBaseUrl, redirectToApp } from '@/lib/authHandoff';
 
-const API = getApiBase();
+type MenuBounds = { headerBottom: number; left: number; right: number; bottom: number };
+type AuthView = 'login' | 'register';
+type HeaderUser = {
+  username?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  displayName?: string;
+} | null;
 
-const LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/features', label: 'Features' },
-  { href: '/widget', label: 'Widget' },
-  { href: '/pricing', label: 'Pricing & Support' },
-  { href: '/technology', label: 'Technology' },
-  { href: '/product', label: 'Full Overview' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/contact', label: 'Contact' },
-];
-
-interface User {
-  id: string;
-  username: string;
-  displayName?: string | null;
-  profileImage?: string | null;
-}
+type StoredUserWithProfile = StoredUser & {
+  firstName?: string;
+  lastName?: string;
+  displayName?: string;
+};
 
 export default function SiteNav() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const [authPanelOpen, setAuthPanelOpen] = useState(false);
-  const [authPanelView, setAuthPanelView] = useState<'login' | 'register'>('login');
+  const frame = useRef<HTMLIFrameElement>(null);
+  const headerUserRef = useRef<HeaderUser | undefined>(undefined);
+  const [menuBounds, setMenuBounds] = useState<MenuBounds | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authView, setAuthView] = useState<AuthView>('login');
+
+  const postAuthState = useCallback((user: HeaderUser) => {
+    frame.current?.contentWindow?.postMessage(
+      { source: 'chatr-glass-auth', type: 'state', user },
+      window.location.origin
+    );
+  }, []);
 
   useEffect(() => {
-    const checkAuth = () => {
-      try {
-        const token = localStorage.getItem('token');
-        const userData = localStorage.getItem('user');
-        if (token && userData) {
-          setUser(JSON.parse(userData));
-        } else {
-          setUser(null);
-        }
-      } catch {
-        setUser(null);
-      }
+    const syncAuth = () => {
+      const token = getAuthToken();
+      const stored = getStoredUser() as StoredUserWithProfile | null;
+      const next: HeaderUser =
+        token && stored
+          ? {
+              username: stored.username,
+              email: stored.email,
+              firstName: stored.firstName,
+              lastName: stored.lastName,
+              displayName: stored.displayName,
+            }
+          : null;
+      headerUserRef.current = next;
+      postAuthState(next);
     };
-    checkAuth();
-    window.addEventListener('storage', checkAuth);
-    window.addEventListener('chatr:auth-changed', checkAuth);
+
+    syncAuth();
+    window.addEventListener('storage', syncAuth);
+    window.addEventListener('chatr:auth-changed', syncAuth);
+    window.addEventListener('userLoggedIn', syncAuth);
+    window.addEventListener('userLoggedOut', syncAuth);
     return () => {
-      window.removeEventListener('storage', checkAuth);
-      window.removeEventListener('chatr:auth-changed', checkAuth);
+      window.removeEventListener('storage', syncAuth);
+      window.removeEventListener('chatr:auth-changed', syncAuth);
+      window.removeEventListener('userLoggedIn', syncAuth);
+      window.removeEventListener('userLoggedOut', syncAuth);
     };
-  }, []);
+  }, [postAuthState]);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
+      const data = event.data;
+
+      if (data?.source === 'chatr-glass-nav') {
+        const bounds = data.bounds as MenuBounds | undefined;
+        setMenuBounds(
+          data.expanded && bounds &&
+            [bounds.headerBottom, bounds.left, bounds.right, bounds.bottom].every(Number.isFinite)
+            ? bounds
+            : null
+        );
+        return;
       }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
-  useEffect(() => {
-    const handleOpenAuth = (e: CustomEvent<{ view: 'login' | 'register' }>) => {
-      setAuthPanelView(e.detail.view);
-      setAuthPanelOpen(true);
-    };
-    window.addEventListener('chatr:open-auth', handleOpenAuth as EventListener);
-    return () => window.removeEventListener('chatr:open-auth', handleOpenAuth as EventListener);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    setDropdownOpen(false);
-    router.push('/');
-  };
-
-  const openAuthPanel = (view: 'login' | 'register') => {
-    setAuthPanelView(view);
-    setAuthPanelOpen(true);
-    setDropdownOpen(false);
-    setOpen(false);
-  };
-
-  const [liveProfileImage, setLiveProfileImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!user) { setLiveProfileImage(null); return; }
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    let cancelled = false;
-    fetch(`${API}/api/users/me`, { headers: { Authorization: `Bearer ${token}` } })
-      .then(r => {
-        if (r.status === 401 || r.status === 403) {
-          if (!cancelled) {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            setUser(null);
-            setLiveProfileImage(null);
+      if (data?.source !== 'chatr-glass-auth') return;
+      switch (data.action) {
+        case 'login':
+          setAuthView('login');
+          setAuthOpen(true);
+          break;
+        case 'register':
+          setAuthView('register');
+          setAuthOpen(true);
+          break;
+        case 'open-app': {
+          const token = getAuthToken();
+          const stored = getStoredUser();
+          if (token && stored) {
+            redirectToApp(token, stored);
+          } else {
+            window.location.href = `${getAppBaseUrl()}/login`;
           }
-          return null;
+          break;
         }
-        return r.ok ? r.json() : null;
-      })
-      .then(data => {
-        if (cancelled || !data) return;
-        const img = data.profileImage;
-        if (img) {
-          const resolved = img.startsWith('/uploads/') ? API + img : (resolveAssetUrl(img) || img);
-          setLiveProfileImage(resolved);
-        }
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [user]);
-
-  const hasProfileImage = !!liveProfileImage;
-  const avatarSrc = liveProfileImage || '';
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (dropdownOpen) setDropdownOpen(false);
-        if (open) setOpen(false);
+        case 'logout':
+          clearAuth();
+          headerUserRef.current = null;
+          postAuthState(null);
+          window.dispatchEvent(new Event('chatr:auth-changed'));
+          break;
       }
     };
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, [dropdownOpen, open]);
 
-  return (
-    <>
-      <BackgroundBlobs />
-      <a href="#main-content" className={s.skipLink}>Skip to content</a>
-      <nav className={s.nav} aria-label="Main navigation">
-        <div className={s.inner}>
-          <Link href="/" className={s.logo}>
-            <Image
-              src="/images/logo-horizontal.png"
-              alt="Chatr"
-              width={120}
-              height={40}
-              className={s.logoImg}
-              priority
-            />
-          </Link>
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [postAuthState]);
 
-          <div className={s.links}>
-            {LINKS.map(l => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`${s.link} ${pathname === l.href ? s.linkActive : ''}`}
-                aria-current={pathname === l.href ? 'page' : undefined}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
+  const headerBottom = Math.ceil(menuBounds?.headerBottom ?? 0);
+  const left = Math.max(0, Math.floor((menuBounds?.left ?? 0) - 24));
+  const right = Math.ceil((menuBounds?.right ?? 0) + 24);
+  const bottom = Math.ceil((menuBounds?.bottom ?? 0) + 24);
 
-          <div className={s.rightSection}>
-            <a href="https://github.com/neofuture/chatr" target="_blank" rel="noopener noreferrer" className={s.githubLink} aria-label="GitHub">
-              <i className="fab fa-github" aria-hidden="true" />
-            </a>
-            <div className={s.themeBtn}><ThemeToggle compact showLabel={false} /></div>
-
-            <div className={s.avatarWrapper} ref={dropdownRef}>
-              <button
-                className={s.avatarBtn}
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                aria-label="User menu"
-                aria-expanded={dropdownOpen}
-              >
-                {hasProfileImage ? (
-                  <img
-                    src={avatarSrc}
-                    alt={user?.displayName || user?.username || 'User'}
-                    className={s.avatar}
-                  />
-                ) : (
-                  <div className={s.avatarFallback}>
-                    <i className="fas fa-user" aria-hidden="true" />
-                  </div>
-                )}
-              </button>
-
-              {dropdownOpen && (
-                <div className={s.dropdown} role="menu">
-                  {user ? (
-                    <>
-                      <div className={s.dropdownHeader}>
-                        <span className={s.dropdownName}>{user.displayName || user.username}</span>
-                      </div>
-                      <a href={process.env.NEXT_PUBLIC_APP_URL || "https://app.chatr-app.online"} className={s.dropdownItem} role="menuitem" onClick={() => setDropdownOpen(false)}>
-                        <i className="fas fa-rocket" aria-hidden="true" /> Go to App
-                      </a>
-                      <button className={s.dropdownItem} role="menuitem" onClick={handleLogout}>
-                        <i className="fas fa-sign-out-alt" aria-hidden="true" /> Logout
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button className={s.dropdownItem} role="menuitem" onClick={() => openAuthPanel('login')}>
-                        <i className="fas fa-sign-in-alt" aria-hidden="true" /> Login
-                      </button>
-                      <button className={s.dropdownItem} role="menuitem" onClick={() => openAuthPanel('register')}>
-                        <i className="fas fa-user-plus" aria-hidden="true" /> Register
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <button className={s.hamburger} onClick={() => setOpen(!open)} aria-label="Toggle navigation menu" aria-expanded={open}>
-            <i className={`fas fa-${open ? 'times' : 'bars'}`} aria-hidden="true" />
-          </button>
-        </div>
-      </nav>
-
-      {open && (
-        <div className={s.mobileMenu}>
-          {LINKS.map(l => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`${s.link} ${pathname === l.href ? s.linkActive : ''}`}
-              aria-current={pathname === l.href ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <div className={s.mobileAuthSection}>
-            {user ? (
-              <>
-                <a href={process.env.NEXT_PUBLIC_APP_URL || "https://app.chatr-app.online"} className={s.mobileCta} onClick={() => setOpen(false)}>
-                  <i className="fas fa-rocket" aria-hidden="true" /> Go to App
-                </a>
-                <button className={s.mobileLogout} onClick={() => { handleLogout(); setOpen(false); }}>
-                  <i className="fas fa-sign-out-alt" aria-hidden="true" /> Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <button className={s.mobileCta} onClick={() => openAuthPanel('login')}>
-                  <i className="fas fa-sign-in-alt" aria-hidden="true" /> Login
-                </button>
-                <button className={s.mobileRegister} onClick={() => openAuthPanel('register')}>
-                  <i className="fas fa-user-plus" aria-hidden="true" /> Register
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      <AuthPanel
-        isOpen={authPanelOpen}
-        onClose={() => setAuthPanelOpen(false)}
-        initialView={authPanelView}
-      />
-    </>
-  );
+  return <>
+    <a href="#main-content" className={s.skipLink}>Skip to content</a>
+    <iframe
+      ref={frame}
+      src="/glass-template/index.html?header=1"
+      title="Chatr navigation"
+      className={`${s.originalHeader} ${menuBounds ? s.originalHeaderExpanded : ''}`}
+      onLoad={() => {
+        if (headerUserRef.current !== undefined) postAuthState(headerUserRef.current);
+      }}
+      style={menuBounds ? {
+        height: bottom,
+        clipPath: `polygon(0 0, 100% 0, 100% ${headerBottom}px, ${right}px ${headerBottom}px, ${right}px ${bottom}px, ${left}px ${bottom}px, ${left}px ${headerBottom}px, 0 ${headerBottom}px)`,
+      } : undefined}
+    />
+    <AuthPanel
+      isOpen={authOpen}
+      onClose={() => setAuthOpen(false)}
+      initialView={authView}
+    />
+  </>;
 }

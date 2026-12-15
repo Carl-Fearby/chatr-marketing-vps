@@ -1,18 +1,90 @@
 /* ── Layout ──────────────────────────────────────────────────── */
 .wrapper {
   position: relative;
-  display: flex;
+  max-width: var(--marketing-max-width);
+  margin-inline: auto;
+  display: block;
   min-height: 100vh;
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow: hidden;
 }
 
+.wrapper { --bg-primary: #020d21; --bg-secondary: #061630; --bg-tertiary: #102542; --text-primary: #f8faff; --text-secondary: #cbe2fc; --text-tertiary: #9bb8d7; --border-primary: #415570; --color-blue-400: #42faff; --color-blue-500: #0086ff; background: #020d21; color: #f8faff; font-family: GlassInter, Inter, sans-serif; }
+.wrapper :is(h1,h2,h3) { font-family: GlassMont, Montserrat, sans-serif; letter-spacing: -.04em; }
+.sidebar { background: #061630; border-right-color: #415570; }
+.navLinkActive { color: #42faff; background: #10385c; }
+.hero { background: radial-gradient(ellipse at center, #073e8c88, transparent 70%); }
+.heroAccent { background: linear-gradient(100deg,#21fff0,#00beff,#007fff); background-clip: text; -webkit-text-fill-color: transparent; }
+.heroImage img, .imgSingle img, .imgPair img { border: 1px solid #31547b; border-radius: 12px; box-shadow: 0 0 20px #00aaff44; }
+.heroImage { min-height: 220px; display: grid; place-items: center; background: url('/glass-template/assets/media/wave.svg') center / cover no-repeat, #061630; border: 1px solid #31547b; }
+.heroLogo {
+  --glass-floor: 87%;
+  --glass-reflection: linear-gradient(
+    90deg,
+    transparent,
+    #003554 26%,
+    #0a83c9 37%,
+    #002370 50%,
+    #0037b8 62%,
+    #001251 76%,
+    transparent
+  );
+  position: relative;
+  isolation: isolate;
+  width: min(75%, 580px);
+  aspect-ratio: 3;
+  container-type: inline-size;
+}
+.heroLogo img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 0.8cqw 0.6cqw #000b) drop-shadow(0 0.4cqw 1.6cqw #007aff45);
+}
+.heroLogo::before,
+.heroLogo::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: -3%;
+  width: 48%;
+  height: 36%;
+  top: var(--glass-floor);
+  transform: translateY(-8%);
+  background: var(--glass-reflection);
+}
+.heroLogo::before {
+  filter: blur(3.2cqw);
+  opacity: 0.78;
+  transform: translateY(-16%) scale(1.16, 0.82);
+}
+.heroLogo::after {
+  filter: blur(1.1cqw);
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 20%, #000b 42%, #0005 70%, transparent 100%);
+  mask-image: linear-gradient(transparent 0%, #000 20%, #000b 42%, #0005 70%, transparent 100%);
+}
+.sidebar { top: 76px; height: calc(100vh - 76px); }
+.main { padding-top: calc(76px + 2rem); }
+.mobileToggle { top: calc(76px + .75rem); }
+@media (max-width: 768px) { .sidebarOverlay { top: 76px; } .main { padding-top: calc(76px + 3.5rem); } }
+.sidebar { top: var(--glass-header-height); height: calc(100vh - var(--glass-header-height)); }
+.wrapper > footer { margin-left: 260px; }
+.main { padding-top: calc(var(--glass-header-height) + 2rem); }
+/* Match the Glass homepage frame: same 1100px column on the same night background. */
+html body:has(.wrapper) { background: #020d21; }
+.mobileToggle { top: calc(var(--glass-header-height) + .75rem); }
+@media (max-width: 768px) { .sidebarOverlay { top: var(--glass-header-height); } .main { padding-top: calc(var(--glass-header-height) + 3.5rem); } .wrapper > footer { margin-left: 0; } }
+
 /* ── Sidebar Navigation ─────────────────────────────────────── */
 .sidebar {
   position: fixed;
   top: 64px;
-  left: 0;
+  left: max(0px, calc((100% - var(--marketing-max-width)) / 2));
   width: 260px;
   height: calc(100vh - 64px);
   overflow-y: auto;
@@ -25,7 +97,6 @@
 
 .sidebarHeader {
   padding: 0 1.25rem 1rem;
-  border-bottom: 1px solid var(--border-primary);
   margin-bottom: 0.75rem;
 }
 
@@ -210,7 +281,6 @@
   color: var(--text-primary);
   margin-bottom: 0.6rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--overlay-blue-15);
 }
 
 .h2 {
@@ -399,7 +469,7 @@
 .themeToggle {
   position: fixed;
   top: 0.75rem;
-  right: 0.75rem;
+  right: max(0.75rem, calc((100% - var(--marketing-max-width)) / 2 + 0.75rem));
   z-index: 150;
 }
 

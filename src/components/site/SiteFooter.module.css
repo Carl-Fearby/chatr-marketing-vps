@@ -1,6 +1,5 @@
 .footer {
   background: var(--bg-secondary);
-  border-top: 1px solid var(--border-primary);
   padding: 3rem 1.5rem 2rem;
 }
 
@@ -69,7 +68,6 @@
   max-width: 1100px;
   margin: 1.5rem auto 0;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--border-primary);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -103,3 +101,9 @@
     text-align: center;
   }
 }
+
+.footer { background: #020d21; color: #f8faff; font-family: GlassInter, Inter, sans-serif; }
+.brand h2 { font-family: GlassMont, Montserrat, sans-serif; color: #f8faff; font-size: 1.6rem; letter-spacing: -.04em; }
+.brand p, .col a, .footerBtn, .bottom, .stat span:first-child { color: #cbe2fc; }
+.colTitle { color: #42faff; letter-spacing: .18em; }
+.col a:hover, .footerBtn:hover { color: #42faff; }
