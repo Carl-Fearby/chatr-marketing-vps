@@ -242,6 +242,7 @@ export default function DocsPage() {
   const sidebarRef = useRef<HTMLDivElement>(null);
   const sidebarScrollTop = useRef(0);
   const pendingHash = useRef<string | null>(null);
+  const requestId = useRef(0);
 
   const [glossaryEntries, setGlossaryEntries] = useState<GlossaryEntry[]>([]);
   const [glossaryLookup, setGlossaryLookup] = useState<Map<string, string>>(new Map());
@@ -403,8 +404,10 @@ export default function DocsPage() {
       const fileParam = urlParams.get('file');
       if (fileParam) {
         setShowHome(false);
-        loadFile(fileParam);
+        loadFile(fileParam, window.location.hash.slice(1), true);
       } else {
+        requestId.current++;
+        setLoading(false);
         setShowHome(true);
         setContent('');
         setSelectedFile(null);
@@ -458,9 +461,10 @@ export default function DocsPage() {
     return { filePath: stack.join('/'), hash: rawHash || '' };
   };
 
-  // Load file content. When isHomeLoad is true, the home view with quick links is preserved.
-  const loadFile = async (filePath: string, hash?: string, isHomeLoad = false) => {
-    if (!isHomeLoad) setShowHome(false);
+  const loadFile = async (filePath: string, hash?: string, fromHistory = false) => {
+    const id = ++requestId.current;
+    if (window.innerWidth < sidebarWidth + 400) setSidebarOpen(false);
+    setShowHome(false);
     setChangelogPage(1);
     rememberSidebarScroll();
     pendingHash.current = hash || null;
@@ -470,6 +474,7 @@ export default function DocsPage() {
     try {
       const res = await fetch(`/api/docs?file=${encodeURIComponent(filePath)}`);
       const data = await res.json().catch(() => null);
+      if (id !== requestId.current) return;
 
       if (!res.ok || !data || data.error) {
         const status = res.status;
@@ -488,17 +493,21 @@ export default function DocsPage() {
         setContent(data.content || '');
       }
 
-      if (!isHomeLoad) {
+      if (!fromHistory) {
         const hashSuffix = pendingHash.current ? `#${pendingHash.current}` : '';
         const newUrl = `/docs?file=${encodeURIComponent(filePath)}${hashSuffix}`;
-        window.history.pushState({ filePath }, '', newUrl);
+        if (newUrl !== location.pathname + location.search + location.hash) {
+          window.history.pushState({ filePath }, '', newUrl);
+        }
       }
     } catch (err) {
+      if (id !== requestId.current) return;
       console.error('Error loading file:', err);
       setContent('# Error\n\nFailed to load documentation file. The server may be unavailable.');
     } finally {
-      setLoading(false);
-      requestAnimationFrame(() => {
+      if (id === requestId.current) setLoading(false);
+      if (id === requestId.current) requestAnimationFrame(() => {
+        if (id !== requestId.current) return;
         restoreSidebarScroll();
         if (pendingHash.current) {
           scrollToHash(pendingHash.current);
@@ -716,17 +725,8 @@ export default function DocsPage() {
     return (
       <div key={folder.path}>
         <div
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (indexFile) loadFile(indexFile.path);
-            if (hasChildren) toggleFolder(folder.path);
-          }}
           style={{
-            paddingTop: '0.35rem',
-            paddingBottom: '0.35rem',
-            paddingRight: '0.5rem',
-            paddingLeft: `${0.5 + level}rem`,
+            paddingLeft: `${level}rem`,
             color: isActive ? 'var(--orange-500)' : 'var(--blue-200)',
             fontWeight: '600',
             fontSize: '0.875rem',
@@ -736,7 +736,7 @@ export default function DocsPage() {
             transition: 'background 0.2s',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.4rem',
+            gap: 0,
             minWidth: 0,
           }}
           onMouseEnter={(e) => {
@@ -746,16 +746,25 @@ export default function DocsPage() {
             if (!isActive) e.currentTarget.style.background = 'transparent';
           }}
         >
-          {/* Icon — same 10px wide for both triangle and bullet so text always aligns */}
-          <span style={{ fontSize: '0.55rem', flexShrink: 0, width: '10px', textAlign: 'center', opacity: 0.7, display: 'inline-block' }}>
-            {hasChildren ? (isCollapsed ? '▶' : '▼') : '●'}
-          </span>
-          <span style={{
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            minWidth: 0,
-          }}>{folder.name}</span>
+          {hasChildren ? (
+            <button className={docStyles.folderToggle} aria-expanded={!isCollapsed}
+              aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} ${folder.name}`}
+              onClick={() => toggleFolder(folder.path)}>
+              {isCollapsed ? '▶' : '▼'}
+            </button>
+          ) : <span className={docStyles.folderToggle}>●</span>}
+          {indexFile ? (
+            <a className={docStyles.folderLabel} href={`/docs?file=${encodeURIComponent(indexFile.path)}`}
+              onClick={e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                if (hasChildren && isCollapsed) toggleFolder(folder.path);
+                loadFile(indexFile.path);
+              }}>{folder.name}</a>
+          ) : (
+            <button className={docStyles.folderLabel} aria-expanded={!isCollapsed}
+              onClick={() => toggleFolder(folder.path)}>{folder.name}</button>
+          )}
         </div>
         {!isCollapsed && hasChildren && (
           <div>
@@ -769,9 +778,11 @@ export default function DocsPage() {
 
   // Render file item
   const renderFile = (file: DocFile, level: number = 0) => (
-    <div
+    <a
       key={file.path}
+      href={`/docs?file=${encodeURIComponent(file.path)}`}
       onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         e.stopPropagation();
         loadFile(file.path);
@@ -804,7 +815,7 @@ export default function DocsPage() {
       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
         {formatFileName(file.name)}
       </span>
-    </div>
+    </a>
   );
 
   return (
@@ -845,9 +856,10 @@ export default function DocsPage() {
       {/* Sidebar */}
       <div
         ref={sidebarRef}
+        inert={!sidebarOpen}
         className={docStyles.sidebar}
         style={{
-          width: sidebarOpen ? `${sidebarWidth}px` : '0',
+          width: sidebarOpen ? `min(${sidebarWidth}px, 100vw - 72px)` : '0',
           overflowY: 'auto',
           overflowX: 'hidden',
           transition: (isDragging || !hasInteracted) ? 'none' : 'width 0.3s ease-in-out',
@@ -1023,7 +1035,7 @@ export default function DocsPage() {
       {/* Main Content */}
       <div ref={wheelRef} style={{
         position: 'relative',
-        marginLeft: sidebarOpen ? `${sidebarWidth}px` : '0',
+        marginLeft: sidebarOpen ? `min(${sidebarWidth}px, 100vw - 72px)` : '0',
         transition: (isDragging || !hasInteracted) ? 'none' : 'margin-left 0.3s ease-in-out',
       }}>
         {/* Breadcrumb bar with sidebar toggle */}
@@ -1037,7 +1049,8 @@ export default function DocsPage() {
           borderBottom: '1px solid rgba(0, 134, 255, 0.15)',
           position: 'sticky',
           top: 'var(--glass-header-height)',
-          zIndex: 1001,
+          // Keep sticky breadcrumbs below the shared navigation dropdowns.
+          zIndex: 90,
           background: 'var(--bg-primary)',
         }}>
           <button
@@ -1066,6 +1079,8 @@ export default function DocsPage() {
             href="/docs"
             onClick={(e) => {
               e.preventDefault();
+              requestId.current++;
+              setLoading(false);
               setShowHome(true);
               setSelectedFile(null);
               setContent('');

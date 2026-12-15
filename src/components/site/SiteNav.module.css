@@ -37,11 +37,8 @@
   width: 100%;
   max-width: var(--marketing-max-width);
   margin-inline: auto;
+  /* SiteNav expands and clips the frame to the open menu only. */
   height: var(--glass-header-height);
   border: 0;
   background: transparent;
-}
-
-@media (min-width: 951px) {
-  .originalHeader { height: 300px; }
 }

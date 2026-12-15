@@ -1,3 +1,30 @@
+.sidebar .folderLabel, .sidebar .folderToggle {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+
+.sidebar .folderToggle {
+  flex: 0 0 1.55rem;
+  font-size: 0.55rem;
+  text-align: center;
+  align-self: stretch;
+  align-content: center;
+}
+
+.sidebar .folderLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
 /* ── Sidebar ── */
 .sidebar {
   background: rgba(2, 13, 33, 0.95);
