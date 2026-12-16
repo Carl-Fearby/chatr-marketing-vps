@@ -529,7 +529,7 @@ export default function SupportPage() {
             <li><i className="fas fa-check" aria-hidden="true" /> Installable PWA with visitor push notifications</li>
             <li><i className="fas fa-check" aria-hidden="true" /> Browser push and macOS notifications</li>
             <li><i className="fas fa-check" aria-hidden="true" /> White-label widget palette</li>
-            <li><i className="fas fa-check" aria-hidden="true" /> Persistent 24-hour visitor sessions</li>
+            <li><i className="fas fa-check" aria-hidden="true" /> Persistent 72-hour visitor sessions</li>
             <li><i className="fas fa-check" aria-hidden="true" /> Returning visitor grouping</li>
             <li><i className="fas fa-check" aria-hidden="true" /> Full message history and site timeline</li>
             <li><i className="fas fa-check" aria-hidden="true" /> Self-hosted data on your own server</li>

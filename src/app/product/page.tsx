@@ -473,7 +473,7 @@ export default function ProductPage() {
         <Sec id="widget-how">
           <H2>6.1 How It Works</H2>
           <P>Any website adds live support by pasting one line of JavaScript. A floating chat bubble appears. When a visitor clicks, a panel opens asking for their name and question — no sign-up, no email, zero friction.</P>
-          <P>Messages arrive instantly in the agent's Chatr inbox, tagged with a "Guest" badge. The agent replies from Chatr; the visitor sees the response in real time. Sessions persist for 24 hours.</P>
+          <P>Messages arrive instantly in the agent's Chatr inbox, tagged with a "Guest" badge. The agent replies from Chatr; the visitor sees the response in real time. Visitors can return to the same site in the same browser for up to 72 hours to pick up the chat.</P>
           <ImgPair
             a={{ name: '11-widget-intro', caption: 'Widget greeting panel' }}
             b={{ name: '11b-widget-form-filled', caption: 'Visitor fills in name and question' }}
@@ -500,7 +500,7 @@ export default function ProductPage() {
 
         <Sec id="widget-tech">
           <H2>6.3 Technical Implementation</H2>
-          <P>The widget is a standalone JavaScript file (chatr.js) that injects its own DOM without interfering with the host page. It creates a guest session via Socket.IO with a 24-hour TTL in localStorage.</P>
+          <P>The widget is a standalone JavaScript file (chatr.js) that injects its own DOM without interfering with the host page. The widget saves the guest session in localStorage and uses Socket.IO for live messages. The guest token expires 72 hours after it is issued.</P>
           <P>It supports all DM features: text, voice notes, file attachments, link previews, typing indicators, and read receipts. It is the full Chatr messaging experience embedded in a third-party website.</P>
         </Sec>
 

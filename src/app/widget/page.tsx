@@ -427,16 +427,16 @@ export default function WidgetPage() {
             <div className={s.techLabel}>Sessions</div>
             <div className={s.techName}>localStorage</div>
             <div className={s.techDesc}>
-              Guest sessions stored in localStorage with a 24-hour TTL. Visitors can close
-              the tab and return to their conversation.
+              Visitors can close the tab and pick up the chat on the same site in the same browser.
+              The widget saves the session in localStorage.
             </div>
           </div>
           <div className={s.techCard}>
             <div className={s.techLabel}>Lifecycle</div>
-            <div className={s.techName}>24h TTL</div>
+            <div className={s.techName}>72h TTL</div>
             <div className={s.techDesc}>
-              Guest sessions expire after 24 hours. No stale data, no database bloat,
-              automatic cleanup.
+              A guest token lasts 72 hours from issue. Support keeps the conversation history
+              after the browser session expires.
             </div>
           </div>
           <div className={s.techCard}>
