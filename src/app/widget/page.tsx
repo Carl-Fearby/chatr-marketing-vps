@@ -131,9 +131,11 @@ export default function WidgetPage() {
                 <li><i className="fas fa-check" aria-hidden="true" /> Browser, device, network and approximate location</li>
                 <li><i className="fas fa-check" aria-hidden="true" /> Reply, request details and manage the conversation without leaving Chatr</li>
               </ul>
-              <a href="https://app.chatr-app.online/app/admin" className={s.btnSecondary}>
-                <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" /> See the support workspace
-              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.75rem' }}>
+                <Link href="/support" className={s.btnSecondary}>
+                  <i className="fas fa-layer-group" aria-hidden="true" /> Explore the support platform
+                </Link>
+              </div>
             </div>
             <div style={{ background: '#06152f', border: '1px solid #21446e', borderRadius: 18, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,.28)' }} aria-label="Live Visitors workspace preview">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid #21446e', color: '#f4f8ff', fontWeight: 700 }}>

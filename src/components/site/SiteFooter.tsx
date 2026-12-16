@@ -24,6 +24,7 @@ export default function SiteFooter() {
           <div className={s.colTitle}>Product</div>
           <Link href="/features">Features</Link>
           <Link href="/widget">Support Widget</Link>
+          <Link href="/support">Support Platform</Link>
           <Link href="/pricing">Pricing &amp; Support</Link>
           <Link href="/product">Full Overview</Link>
         </div>

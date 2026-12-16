@@ -22,6 +22,7 @@ describe('SiteFooter', () => {
     expect(screen.getByText('Product')).toBeInTheDocument();
     expect(screen.getByText('Features')).toBeInTheDocument();
     expect(screen.getByText('Support Widget')).toBeInTheDocument();
+    expect(screen.getByText('Support Platform')).toBeInTheDocument();
     expect(screen.getByText('Pricing & Support')).toBeInTheDocument();
     expect(screen.getByText('Full Overview')).toBeInTheDocument();
   });
@@ -60,6 +61,7 @@ describe('SiteFooter', () => {
   it('links have correct hrefs', () => {
     render(<SiteFooter />);
     expect(screen.getByText('Features').closest('a')).toHaveAttribute('href', '/features');
+    expect(screen.getByText('Support Platform').closest('a')).toHaveAttribute('href', '/support');
     expect(screen.getByText('Architecture').closest('a')).toHaveAttribute('href', '/technology');
     expect(screen.getByText('GitHub').closest('a')).toHaveAttribute('href', 'https://github.com/Carl-Fearby/chatr-vps');
     expect(screen.getByText('Open App').closest('a')).toHaveAttribute('href', '/app');

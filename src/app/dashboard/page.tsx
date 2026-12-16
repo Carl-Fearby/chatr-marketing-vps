@@ -2302,8 +2302,8 @@ export default function DashboardPage() {
   const fetchData = useCallback(() => {
     const attempt = (retries: number) => {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15_000);
-      fetch(`${API}/api/dashboard`, { signal: ctrl.signal })
+      const timer = setTimeout(() => ctrl.abort(), 25_000);
+      fetch(`${API}/api/dashboard`, { signal: ctrl.signal, cache: 'no-store' })
         .then(r => { clearTimeout(timer); return r.ok ? r.json() : Promise.reject('Failed to load'); })
         .then(d => {
           setData(d); setLastRefresh(new Date()); setError(null);

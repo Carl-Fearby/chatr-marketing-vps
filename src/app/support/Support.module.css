@@ -1,0 +1,498 @@
+.workspace {
+  margin-top: 2.5rem;
+  background: #06152f;
+  border: 1px solid #21446e;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.workspaceHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem;
+  border-bottom: 1px solid #21446e;
+  color: #f4f8ff;
+  font-size: 0.9rem;
+}
+
+.windowDots {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-right: 0.25rem;
+}
+
+.windowDots i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #35557a;
+}
+
+.windowDots i:first-child { background: #ff6b6b; }
+.windowDots i:nth-child(2) { background: #f6c85f; }
+.windowDots i:nth-child(3) { background: #50d890; }
+
+.livePill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #2ee6c5;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.livePill i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #2ee6c5;
+  box-shadow: 0 0 8px #2ee6c5;
+}
+
+.workspaceGrid {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.85fr) minmax(190px, 1fr) minmax(240px, 1.3fr);
+  min-height: 390px;
+}
+
+.column,
+.chatColumn {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.column + .column,
+.chatColumn {
+  border-left: 1px solid #21446e;
+}
+
+.columnLabel,
+.macMainLabel {
+  color: #8fa9c8;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.visitorCard {
+  margin-bottom: 0.7rem;
+  padding: 0.75rem;
+  border: 1px solid #1c3a60;
+  border-radius: 11px;
+  background: #091d3c;
+  color: #d9e8fb;
+  font-size: 0.78rem;
+  transition: border-color 0.15s;
+}
+
+.visitorUnread {
+  border-color: #f59e0b;
+  box-shadow: inset 3px 0 0 #f59e0b, 0 0 18px rgba(245, 158, 11, 0.12);
+  background: linear-gradient(145deg, #172942, #0b1e3d);
+}
+
+.visitorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.visitorTop strong {
+  color: #f4f8ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitorMeta {
+  color: #8fa9c8;
+  font-size: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+
+.online {
+  color: #2ee6c5;
+}
+
+.visitorPreview {
+  color: #a9c1dd;
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unreadPill {
+  flex-shrink: 0;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1b1200;
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.visitorCount {
+  flex-shrink: 0;
+  padding: 0.08rem 0.36rem;
+  border-radius: 999px;
+  background: #2f7ee8;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.detailHeading {
+  margin: 0 0 0.9rem;
+  color: #f4f8ff;
+  font-size: 1.05rem;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(98, 164, 255, 0.12);
+  color: #8fa9c8;
+  font-size: 0.73rem;
+}
+
+.detailRow strong {
+  color: #d9e8fb;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.chatThread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 270px;
+}
+
+.chatBubble {
+  max-width: 88%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 11px;
+  color: #e9f3ff;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.chatBubble > span {
+  display: block;
+  margin-bottom: 0.12rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  opacity: 0.68;
+}
+
+.chatGuest {
+  align-self: flex-start;
+  background: #10243f;
+  border: 1px solid #234a76;
+  border-bottom-left-radius: 3px;
+}
+
+.chatAgent {
+  align-self: flex-end;
+  background: #397de8;
+  color: #fff;
+  border-bottom-right-radius: 3px;
+}
+
+.draftBubble {
+  align-self: flex-start;
+  max-width: 94%;
+  background: rgba(16, 36, 63, 0.55);
+  border: 1px dashed #f59e0b;
+  color: #ffe9bf;
+  border-bottom-left-radius: 3px;
+  opacity: 0.92;
+}
+
+.draftBubble > span {
+  color: #fbbf24;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #234a76;
+  border-radius: 9px;
+  background: #081a36;
+  color: #7896b7;
+  font-size: 0.74rem;
+}
+
+.composer button {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: #397de8;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* ── Workflow ─────────────────────────────────────── */
+
+.stepNumber {
+  margin-bottom: 0.75rem;
+  color: #42faff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* ── macOS app preview ────────────────────────────── */
+
+.macCopy {
+  margin-top: 0.9rem;
+}
+
+.macActions {
+  justify-content: flex-start;
+  margin-top: 1.75rem;
+}
+
+.macStage {
+  position: relative;
+  min-height: 390px;
+  padding-bottom: 3.2rem;
+}
+
+.macWindow {
+  background: #06152f;
+  border: 1px solid #264a75;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.macTitleBar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid #21446e;
+  color: #f4f8ff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.macBadge {
+  margin-left: auto;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.macBody {
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr;
+  min-height: 255px;
+}
+
+.macSidebar {
+  padding: 0.85rem;
+  border-right: 1px solid #21446e;
+}
+
+.macSideTitle {
+  margin-bottom: 0.7rem;
+  color: #8fa9c8;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.macVisitor {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  padding: 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #091d3c;
+  color: #d9e8fb;
+  font-size: 0.68rem;
+}
+
+.macVisitor strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.macVisitor span {
+  flex-shrink: 0;
+  color: #2ee6c5;
+  font-size: 0.6rem;
+}
+
+.macVisitorActive {
+  border-color: #f59e0b;
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.macVisitorActive span {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.macMain {
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.macReply {
+  margin-top: auto;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #234a76;
+  border-radius: 8px;
+  background: #081a36;
+  color: #7896b7;
+  font-size: 0.68rem;
+}
+
+.notificationStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: -2.2rem 0.75rem 0 1.25rem;
+}
+
+.macNotification {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(13, 32, 58, 0.94);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #e9f3ff;
+  font-size: 0.7rem;
+}
+
+.macIcon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #008bff, #0044ed);
+  color: #fff;
+  font-size: 0.82rem;
+}
+
+.macIconGreen {
+  background: linear-gradient(140deg, #17c9a2, #087f78);
+}
+
+.macNotificationTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.15rem;
+  color: #9db8d6;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.macNotificationTitle span {
+  font-weight: 500;
+  text-transform: none;
+}
+
+.macNotification strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 0.1rem;
+}
+
+.macNotification p {
+  margin: 0;
+  color: #b8d0ea;
+  line-height: 1.35;
+}
+
+/* ── Capability list ──────────────────────────────── */
+
+.capabilityList {
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .workspaceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .column + .column,
+  .chatColumn {
+    border-left: 0;
+    border-top: 1px solid #21446e;
+  }
+
+  .chatThread {
+    min-height: 0;
+  }
+
+  .macStage {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .notificationStack {
+    margin: 0.75rem;
+  }
+
+  .macActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .macBody {
+    grid-template-columns: 1fr;
+  }
+
+  .macSidebar {
+    border-right: 0;
+    border-bottom: 1px solid #21446e;
+  }
+
+
+  .capabilityList {
+    grid-template-columns: 1fr;
+  }
+}
